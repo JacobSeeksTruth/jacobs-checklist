@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#6A2408">
+    <title>Jacob’s Library Checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>(function(){try{if(localStorage.getItem('jacobsChecklistDarkMode')==='true'){document.documentElement.classList.add('dark-mode');}}catch(e){}})();</script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-top">
+            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">&#10022;</span> Jacob Seeks Truth <span class="dot">&middot;</span> Jacob’s Library</a>
+            <div class="header-buttons">
+                <button id="themeToggleBtn" class="theme-btn" type="button" aria-pressed="false">&#9790; Dark Mode</button>
+            </div>
+        </div>
+        <div class="hero-main">
+            <p class="eyebrow">Jacob’s Library Builder</p>
+            <h1>Jacob’s Checklist</h1>
+            <div class="rule" aria-hidden="true"><i></i></div>
+
+            <details class="app-switcher">
+                <summary class="dropdown-trigger">
+                    Checklist
+                    <span class="chevron">&#9662;</span>
+                </summary>
+                <div class="dropdown-menu">
+                    <a href="index.html" class="dropdown-item active">Checklist</a>
+                    <a href="https://jacobseekstruth.github.io/jacobs-bsg-app/book-finder/" class="dropdown-item" target="_blank" rel="noopener">Free Book Finder</a>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="summary-bar" aria-label="Library Progress">
+            <div class="summary-row">
+                <span class="summary-label">Overall Library Progress</span>
+                <span id="librarySummaryCount" class="summary-count">0 / 340 Books Complete</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+                <div id="libraryProgressFill" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <div class="search-wrap">
+            <input id="authorSearch" class="search-input" type="search" placeholder="Filter authors &amp; collections..." aria-label="Filter authors and collections">
+        </div>
+
+        <section class="volume-section">
+            <h2 class="section-title">Authors &amp; Collections (26)</h2>
+            <div id="authorGrid" class="author-grid"></div>
+        </section>
+
+        <footer class="footer">
+            <a href="https://jacobseekstruth.github.io/jacobs-bsg-app/book-finder/" class="main-menu-btn" target="_blank" rel="noopener">Free Book Finder</a>
+            <a href="https://jacobseekstruth.github.io/jacobs-bsg-app/" class="main-menu-btn" target="_blank" rel="noopener">Bible Study Guide</a>
+        </footer>
+    </main>
+
+    <script src="data/authors.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
