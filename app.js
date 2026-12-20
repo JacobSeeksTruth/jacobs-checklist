@@ -21,7 +21,8 @@
 
     var COLLECTION_SLUGS = {
         "egyptian-books": 1, "kabbalah": 1, "biblical-non-canonical": 1, "books-of-solomon": 1,
-        "gnostic-gospels": 1, "hermeticism-hermes": 1
+        "gnostic-gospels": 1, "hermeticism-hermes": 1,
+        "alchemy-classics": 1, "books-of-moses": 1, "chaldean-oracles-zoroastrian-texts": 1, "dead-sea-scrolls": 1, "gurdjieff-ouspensky": 1, "rosicrucian-manifestos": 1, "stoics": 1
     };
 
     function loadState() {
@@ -180,24 +181,93 @@
         var progressFill = document.getElementById("libraryProgressFill");
         var homeTabAuthors = document.getElementById("homeTabAuthors");
         var homeTabStarred = document.getElementById("homeTabStarred");
+        var homeTabComplete = document.getElementById("homeTabComplete");
+        var homeAuthorCount = document.getElementById("homeAuthorCount");
         var homeStarredCount = document.getElementById("homeStarredCount");
+        var homeCompleteCount = document.getElementById("homeCompleteCount");
         var starredPanel = document.getElementById("homeStarredPanel");
         var starredList = document.getElementById("homeStarredList");
+        var completePanel = document.getElementById("homeCompletePanel");
+        var completeList = document.getElementById("homeCompleteList");
         var sectionTitle = document.getElementById("authorsSectionTitle");
         var homeView = "authors";
 
-        function allStarredEntries() {
+        function allEntries(filterFn) {
             var out = [];
             AUTHORS.forEach(function (a) {
                 var doneSet = getCompletedSet(a.slug, state);
                 getBooksForAuthor(a, state).forEach(function (b) {
-                    if (stars.has(b.id)) out.push({ book: b, author: a, complete: doneSet.has(b.id) });
+                    var complete = doneSet.has(b.id);
+                    if (filterFn(b, complete)) out.push({ book: b, author: a, complete: complete });
                 });
             });
             out.sort(function (x, y) {
                 return compareAlpha(x.book.title, y.book.title) || compareAlpha(x.author.name, y.author.name);
             });
             return out;
+        }
+
+        function allStarredEntries() {
+            stars = loadStars();
+            return allEntries(function (b) { return stars.has(b.id); });
+        }
+
+        function allCompleteEntries() {
+            return allEntries(function (b, complete) { return complete; });
+        }
+
+        function moveBackToChecklist(authorSlug, bookId) {
+            state = loadState();
+            var arr = Array.isArray(state.completed[authorSlug]) ? state.completed[authorSlug] : [];
+            state.completed[authorSlug] = arr.filter(function (id) { return id !== bookId; });
+            saveState(state);
+            renderHome(searchInput ? searchInput.value : "");
+        }
+
+        function buildEntryRow(en, opts) {
+            var li = document.createElement("li");
+            li.className = "book-row starred-row";
+            li.setAttribute("data-book-id", en.book.id);
+
+            var main = document.createElement("div");
+            main.className = "book-main";
+            var titleEl = document.createElement("div");
+            titleEl.className = "book-title";
+            titleEl.appendChild(makeTitleLink(en.book, en.author));
+            main.appendChild(titleEl);
+
+            var meta = document.createElement("span");
+            meta.className = "book-meta";
+            var authorLink = document.createElement("a");
+            authorLink.className = "author-label-link";
+            authorLink.href = "authors/" + en.author.slug + ".html";
+            authorLink.textContent = en.author.name;
+            meta.appendChild(authorLink);
+            if (en.book.meta) meta.appendChild(document.createTextNode(" · " + en.book.meta));
+            if (opts.showCompleteBadge && en.complete) {
+                var badge = document.createElement("span");
+                badge.className = "status-badge complete";
+                badge.textContent = "✓ Complete";
+                meta.appendChild(badge);
+            }
+            main.appendChild(meta);
+            li.appendChild(main);
+
+            li.appendChild(makeStarButton(en.book, stars, opts.onStarChange));
+
+            if (opts.showMoveBack) {
+                var actions = document.createElement("div");
+                actions.className = "row-actions home-row-actions";
+                var back = document.createElement("button");
+                back.type = "button";
+                back.className = "row-move-btn";
+                back.textContent = "← Move to Checklist";
+                back.setAttribute("aria-label", "Move " + en.book.title + " back to Checklist");
+                back.addEventListener("click", function () { moveBackToChecklist(en.author.slug, en.book.id); });
+                actions.appendChild(back);
+                li.appendChild(actions);
+            }
+            return li;
         }
 
         function renderStarredPanel() {
@@ -213,57 +283,62 @@
                 return;
             }
             entries.forEach(function (en) {
-                var li = document.createElement("li");
-                li.className = "book-row starred-row";
-
-                var main = document.createElement("div");
-                main.className = "book-main";
-                var titleEl = document.createElement("div");
-                titleEl.className = "book-title";
-                titleEl.appendChild(makeTitleLink(en.book, en.author));
-                main.appendChild(titleEl);
-
-                var meta = document.createElement("span");
-                meta.className = "book-meta";
-                var authorLink = document.createElement("a");
-                authorLink.className = "author-label-link";
-                authorLink.href = "authors/" + en.author.slug + ".html";
-                authorLink.textContent = en.author.name;
-                meta.appendChild(authorLink);
-                if (en.book.meta) meta.appendChild(document.createTextNode(" · " + en.book.meta));
-                if (en.complete) {
-                    var badge = document.createElement("span");
-                    badge.className = "status-badge complete";
-                    badge.textContent = "✓ Complete";
-                    meta.appendChild(badge);
-                }
-                main.appendChild(meta);
-
-                li.appendChild(main);
-                li.appendChild(makeStarButton(en.book, stars, function () { renderStarredPanel(); }));
-                starredList.appendChild(li);
+                starredList.appendChild(buildEntryRow(en, { showCompleteBadge: true, onStarChange: function () { renderStarredPanel(); updateHomeCounts(); } }));
             });
+        }
+
+        function renderCompletePanel() {
+            if (!completeList) return;
+            state = loadState();
+            stars = loadStars();
+            var entries = allCompleteEntries();
+            if (homeCompleteCount) homeCompleteCount.textContent = String(entries.length);
+            completeList.innerHTML = "";
+            if (entries.length === 0) {
+                var empty = document.createElement("li");
+                empty.className = "empty-state";
+                empty.textContent = "No completed titles yet. Move books to the Complete tab on any author page and they will appear here.";
+                completeList.appendChild(empty);
+                return;
+            }
+            entries.forEach(function (en) {
+                completeList.appendChild(buildEntryRow(en, {
+                    showCompleteBadge: false,
+                    showMoveBack: true,
+                    onStarChange: function () { renderCompletePanel(); updateHomeCounts(); }
+                }));
+            });
+        }
+
+        function updateHomeCounts() {
+            if (homeAuthorCount) homeAuthorCount.textContent = String(AUTHORS.length);
+            if (homeStarredCount) homeStarredCount.textContent = String(allStarredEntries().length);
+            if (homeCompleteCount) homeCompleteCount.textContent = String(allCompleteEntries().length);
         }
 
         function setHomeView(view) {
             homeView = view;
-            var showStarred = view === "starred";
-            if (homeTabAuthors) {
-                homeTabAuthors.classList.toggle("active", !showStarred);
-                homeTabAuthors.setAttribute("aria-selected", !showStarred ? "true" : "false");
+            [[homeTabAuthors, "authors"], [homeTabStarred, "starred"], [homeTabComplete, "complete"]].forEach(function (pair) {
+                if (!pair[0]) return;
+                var on = view === pair[1];
+                pair[0].classList.toggle("active", on);
+                pair[0].setAttribute("aria-selected", on ? "true" : "false");
+            });
+            if (starredPanel) starredPanel.hidden = view !== "starred";
+            if (completePanel) completePanel.hidden = view !== "complete";
+            grid.hidden = view !== "authors";
+            if (searchInput && searchInput.parentElement) searchInput.parentElement.hidden = view !== "authors";
+            if (sectionTitle) {
+                sectionTitle.textContent = view === "starred" ? "★ Starred Priority Titles"
+                    : (view === "complete" ? "✓ Completed Titles" : "Authors & Collections (" + AUTHORS.length + ")");
             }
-            if (homeTabStarred) {
-                homeTabStarred.classList.toggle("active", showStarred);
-                homeTabStarred.setAttribute("aria-selected", showStarred ? "true" : "false");
-            }
-            if (starredPanel) starredPanel.hidden = !showStarred;
-            grid.hidden = showStarred;
-            if (searchInput && searchInput.parentElement) searchInput.parentElement.hidden = showStarred;
-            if (sectionTitle) sectionTitle.textContent = showStarred ? "★ Starred Priority Titles" : "Authors & Collections (" + AUTHORS.length + ")";
-            if (showStarred) renderStarredPanel();
+            if (view === "starred") renderStarredPanel();
+            if (view === "complete") renderCompletePanel();
+            updateHomeCounts();
         }
 
         function renderHome(filterText) {
+            state = loadState();
             var q = (filterText || "").trim().toLowerCase();
             var totalBooks = 0;
             var totalDone = 0;
@@ -283,7 +358,7 @@
                 var pct = totalBooks > 0 ? Math.round((totalDone / totalBooks) * 100) : 0;
                 progressFill.style.width = pct + "%";
             }
-            if (homeStarredCount) homeStarredCount.textContent = String(allStarredEntries().length);
+            updateHomeCounts();
 
             grid.innerHTML = "";
             var shown = 0;
@@ -320,6 +395,7 @@
                 grid.appendChild(empty);
             }
             if (homeView === "starred") renderStarredPanel();
+            if (homeView === "complete") renderCompletePanel();
         }
 
         renderHome("");
@@ -330,8 +406,10 @@
         }
         if (homeTabAuthors) homeTabAuthors.addEventListener("click", function () { setHomeView("authors"); });
         if (homeTabStarred) homeTabStarred.addEventListener("click", function () { setHomeView("starred"); });
+        if (homeTabComplete) homeTabComplete.addEventListener("click", function () { setHomeView("complete"); });
         setHomeView("authors");
     }
+
 
     // ===== Author Page =====
     function initAuthorPage() {

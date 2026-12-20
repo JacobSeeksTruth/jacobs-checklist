@@ -42,7 +42,7 @@
         <section class="summary-bar" aria-label="Library Progress">
             <div class="summary-row">
                 <span class="summary-label">Overall Library Progress</span>
-                <span id="librarySummaryCount" class="summary-count">0 / 415 Books Complete</span>
+                <span id="librarySummaryCount" class="summary-count">0 / 695 Books Complete</span>
             </div>
             <div class="progress-track" aria-hidden="true">
                 <div id="libraryProgressFill" class="progress-fill"></div>
@@ -50,8 +50,9 @@
         </section>
 
         <div class="tabs-bar home-tabs" role="tablist" aria-label="Library views">
-            <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors</button>
+            <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors <span id="homeAuthorCount" class="tab-count">46</span></button>
             <button id="homeTabStarred" class="tab-btn" type="button" role="tab" aria-selected="false">★ Starred <span id="homeStarredCount" class="tab-count">0</span></button>
+            <button id="homeTabComplete" class="tab-btn" type="button" role="tab" aria-selected="false">✓ Complete <span id="homeCompleteCount" class="tab-count">0</span></button>
         </div>
 
         <div class="search-wrap">
@@ -59,10 +60,13 @@
         </div>
 
         <section class="volume-section">
-            <h2 id="authorsSectionTitle" class="section-title">Authors &amp; Collections (27)</h2>
+            <h2 id="authorsSectionTitle" class="section-title">Authors &amp; Collections (46)</h2>
             <div id="authorGrid" class="author-grid"></div>
             <div id="homeStarredPanel" hidden>
                 <ul id="homeStarredList" class="book-list"></ul>
+            </div>
+            <div id="homeCompletePanel" hidden>
+                <ul id="homeCompleteList" class="book-list"></ul>
             </div>
         </section>
 

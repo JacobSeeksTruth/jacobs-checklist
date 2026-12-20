@@ -54,6 +54,122 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "alchemy-classics",
+    "name": "Alchemy Classics",
+    "subtitle": "Classic alchemical treatises, emblem books, and collections from late antiquity to the early modern era.",
+    "books": [
+      {
+        "id": "alchemy-classics-1",
+        "title": "Amphitheatrum Sapientiae Aeternae (Amphitheater of Eternal Wisdom)",
+        "meta": "Heinrich Khunrath, 1595"
+      },
+      {
+        "id": "alchemy-classics-2",
+        "title": "Atalanta Fugiens",
+        "meta": "Michael Maier, 1617"
+      },
+      {
+        "id": "alchemy-classics-3",
+        "title": "Aurora Consurgens",
+        "meta": "Attributed to Thomas Aquinas"
+      },
+      {
+        "id": "alchemy-classics-4",
+        "title": "Book of the Composition of Alchemy",
+        "meta": "Morienus, Latin trans. 1144"
+      },
+      {
+        "id": "alchemy-classics-5",
+        "title": "Chymical Wedding of Christian Rosenkreutz",
+        "meta": "1616"
+      },
+      {
+        "id": "alchemy-classics-6",
+        "title": "Compound of Alchymy (The Twelve Gates)",
+        "meta": "George Ripley, 1471"
+      },
+      {
+        "id": "alchemy-classics-7",
+        "title": "Exposition of the Hieroglyphical Figures",
+        "meta": "Nicolas Flamel"
+      },
+      {
+        "id": "alchemy-classics-8",
+        "title": "Gloria Mundi",
+        "meta": "17th century"
+      },
+      {
+        "id": "alchemy-classics-9",
+        "title": "Musaeum Hermeticum (The Hermetic Museum)",
+        "meta": "1625"
+      },
+      {
+        "id": "alchemy-classics-10",
+        "title": "Mutus Liber (Mute Book)",
+        "meta": "1677"
+      },
+      {
+        "id": "alchemy-classics-11",
+        "title": "Opus Mago-Cabbalisticum et Theosophicum",
+        "meta": "Georg von Welling, 1719"
+      },
+      {
+        "id": "alchemy-classics-12",
+        "title": "Pretiosa Margarita Novella (New Pearl of Great Price)",
+        "meta": "Petrus Bonus"
+      },
+      {
+        "id": "alchemy-classics-13",
+        "title": "Rosarium Philosophorum (Rosary of the Philosophers)",
+        "meta": "1550"
+      },
+      {
+        "id": "alchemy-classics-14",
+        "title": "Splendor Solis",
+        "meta": "Attributed to Salomon Trismosin"
+      },
+      {
+        "id": "alchemy-classics-15",
+        "title": "Symbola Aureae Mensae Duodecim Nationum",
+        "meta": "Michael Maier, 1617"
+      },
+      {
+        "id": "alchemy-classics-17",
+        "title": "The Book of Lambspring",
+        "meta": "De Lapide Philosophico, 1599"
+      },
+      {
+        "id": "alchemy-classics-18",
+        "title": "The Triumphal Chariot of Antimony",
+        "meta": "Basil Valentine, 1604"
+      },
+      {
+        "id": "alchemy-classics-19",
+        "title": "The Twelve Keys of Basil Valentine",
+        "meta": "Basil Valentine, 1599"
+      },
+      {
+        "id": "alchemy-classics-16",
+        "title": "Theatrum Chemicum",
+        "meta": "1602–1661"
+      },
+      {
+        "id": "alchemy-classics-20",
+        "title": "Tripus Aureus (The Golden Tripod)",
+        "meta": "Michael Maier, 1618"
+      },
+      {
+        "id": "alchemy-classics-21",
+        "title": "Turba Philosophorum (Assembly of the Philosophers)"
+      },
+      {
+        "id": "alchemy-classics-22",
+        "title": "Viridarium Chymicum",
+        "meta": "Daniel Stolcius, 1624"
+      }
+    ]
+  },
+  {
     "slug": "aleister-crowley",
     "name": "Aleister Crowley",
     "subtitle": "English occultist, ceremonial magician, poet, and founder of Thelema (1875–1947).",
@@ -315,6 +431,143 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "arthur-edward-waite",
+    "name": "Arthur Edward Waite",
+    "subtitle": "English poet, mystic, and occult scholar, co-creator of the Rider–Waite tarot (1857–1942).",
+    "books": [
+      {
+        "id": "arthur-edward-waite-1",
+        "title": "A Book of Mystery and Vision",
+        "meta": "1902"
+      },
+      {
+        "id": "arthur-edward-waite-2",
+        "title": "A New Encyclopaedia of Freemasonry",
+        "meta": "1921"
+      },
+      {
+        "id": "arthur-edward-waite-3",
+        "title": "Devil-Worship in France",
+        "meta": "1896"
+      },
+      {
+        "id": "arthur-edward-waite-4",
+        "title": "Emblematic Freemasonry",
+        "meta": "1925"
+      },
+      {
+        "id": "arthur-edward-waite-5",
+        "title": "Israfel: Letters, Visions and Poems",
+        "meta": "1886"
+      },
+      {
+        "id": "arthur-edward-waite-6",
+        "title": "Lives of Alchemystical Philosophers",
+        "meta": "1888"
+      },
+      {
+        "id": "arthur-edward-waite-7",
+        "title": "Saint-Martin: The French Mystic and the Story of Modern Martinism",
+        "meta": "1922"
+      },
+      {
+        "id": "arthur-edward-waite-8",
+        "title": "Shadows of Life and Thought",
+        "meta": "1938"
+      },
+      {
+        "id": "arthur-edward-waite-9",
+        "title": "Steps to the Crown",
+        "meta": "1910"
+      },
+      {
+        "id": "arthur-edward-waite-10",
+        "title": "Studies in Mysticism and Certain Aspects of the Secret Tradition",
+        "meta": "1906"
+      },
+      {
+        "id": "arthur-edward-waite-11",
+        "title": "The Alchemical Writings of Edward Kelly",
+        "meta": "1893"
+      },
+      {
+        "id": "arthur-edward-waite-12",
+        "title": "The Book of Black Magic and of Pacts",
+        "meta": "1898"
+      },
+      {
+        "id": "arthur-edward-waite-13",
+        "title": "The Book of Ceremonial Magic",
+        "meta": "1911"
+      },
+      {
+        "id": "arthur-edward-waite-14",
+        "title": "The Book of Destiny and the Art of Reading Therein",
+        "meta": "1912"
+      },
+      {
+        "id": "arthur-edward-waite-15",
+        "title": "The Brotherhood of the Rosy Cross",
+        "meta": "1924"
+      },
+      {
+        "id": "arthur-edward-waite-16",
+        "title": "The Hidden Church of the Holy Graal",
+        "meta": "1909"
+      },
+      {
+        "id": "arthur-edward-waite-17",
+        "title": "The Holy Grail, Its Legends and Symbolism",
+        "meta": "1933"
+      },
+      {
+        "id": "arthur-edward-waite-18",
+        "title": "The Holy Kabbalah",
+        "meta": "1929"
+      },
+      {
+        "id": "arthur-edward-waite-19",
+        "title": "The Mysteries of Magic: A Digest of the Writings of Éliphas Lévi",
+        "meta": "1886"
+      },
+      {
+        "id": "arthur-edward-waite-20",
+        "title": "The Occult Sciences",
+        "meta": "1891"
+      },
+      {
+        "id": "arthur-edward-waite-21",
+        "title": "The Pictorial Key to the Tarot",
+        "meta": "1911"
+      },
+      {
+        "id": "arthur-edward-waite-22",
+        "title": "The Real History of the Rosicrucians",
+        "meta": "1887"
+      },
+      {
+        "id": "arthur-edward-waite-23",
+        "title": "The Secret Doctrine in Israel: A Study of the Zohar",
+        "meta": "1913"
+      },
+      {
+        "id": "arthur-edward-waite-24",
+        "title": "The Secret Tradition in Alchemy",
+        "meta": "1926"
+      },
+      {
+        "id": "arthur-edward-waite-25",
+        "title": "The Secret Tradition in Freemasonry",
+        "meta": "1911"
+      },
+      {
+        "id": "arthur-edward-waite-26",
+        "title": "The Unknown Philosopher: The Life of Louis Claude de Saint-Martin",
+        "meta": "1901"
+      }
+    ]
+  },
+  {
     "slug": "biblical-non-canonical",
     "name": "Biblical Non-Canonical",
     "subtitle": "Apocrypha, Pseudepigrapha, Apostolic Fathers, and ancient extra-canonical texts.",
@@ -442,6 +695,38 @@ window.JACOBS_CHECKLIST_AUTHORS = [
       {
         "id": "biblical-non-canonical-15",
         "title": "Wisdom of Sirach (Ecclesiasticus)"
+      }
+    ]
+  },
+  {
+    "slug": "books-of-moses",
+    "name": "Books of Moses",
+    "subtitle": "Apocrypha, pseudepigrapha, and grimoires attributed to or centered on Moses.",
+    "books": [
+      {
+        "id": "books-of-moses-1",
+        "title": "Apocalypse of Moses (Life of Adam and Eve)",
+        "meta": "Pseudepigrapha"
+      },
+      {
+        "id": "books-of-moses-2",
+        "title": "Assumption of Moses (Testament of Moses)",
+        "meta": "Pseudepigrapha"
+      },
+      {
+        "id": "books-of-moses-3",
+        "title": "Eighth Book of Moses (PGM XIII)",
+        "meta": "Greek Magical Papyri"
+      },
+      {
+        "id": "books-of-moses-4",
+        "title": "Sixth and Seventh Books of Moses",
+        "meta": "18th–19th century grimoire"
+      },
+      {
+        "id": "books-of-moses-5",
+        "title": "Sword of Moses (Harba de-Moshe)",
+        "meta": "Late antique Hebrew grimoire"
       }
     ]
   },
@@ -605,6 +890,272 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "chaldean-oracles-zoroastrian-texts",
+    "name": "Chaldean Oracles & Zoroastrian Texts",
+    "subtitle": "The Chaldean Oracles and the sacred and theological literature of Zoroastrianism.",
+    "books": [
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-1",
+        "title": "Arda Viraf Namag (Book of Arda Viraf)",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-2",
+        "title": "Bundahishn",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-3",
+        "title": "Dadestan-i Denig",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-4",
+        "title": "Denkard",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-5",
+        "title": "Khordeh Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-6",
+        "title": "Menog-i Khrad (Spirit of Wisdom)",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-7",
+        "title": "Selections of Zadspram",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-8",
+        "title": "Shkand-gumanig Vizar",
+        "meta": "Middle Persian"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-9",
+        "title": "The Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-10",
+        "title": "The Chaldean Oracles",
+        "meta": "Attributed to Julian the Theurgist"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-11",
+        "title": "The Gathas",
+        "meta": "Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-12",
+        "title": "Vendidad (Videvdad)",
+        "meta": "Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-13",
+        "title": "Visperad",
+        "meta": "Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-14",
+        "title": "Yashts",
+        "meta": "Avesta"
+      },
+      {
+        "id": "chaldean-oracles-zoroastrian-texts-15",
+        "title": "Yasna",
+        "meta": "Avesta"
+      }
+    ]
+  },
+  {
+    "slug": "dead-sea-scrolls",
+    "name": "Dead Sea Scrolls",
+    "subtitle": "Major texts and manuscripts discovered at Qumran (3rd century BCE – 1st century CE).",
+    "books": [
+      {
+        "id": "dead-sea-scrolls-1",
+        "title": "Book of Mysteries (1Q27)"
+      },
+      {
+        "id": "dead-sea-scrolls-2",
+        "title": "Community Rule (1QS)"
+      },
+      {
+        "id": "dead-sea-scrolls-3",
+        "title": "Copper Scroll (3Q15)"
+      },
+      {
+        "id": "dead-sea-scrolls-4",
+        "title": "Damascus Document (Cairo Geniza / 4QD)"
+      },
+      {
+        "id": "dead-sea-scrolls-5",
+        "title": "Genesis Apocryphon (1QapGen)"
+      },
+      {
+        "id": "dead-sea-scrolls-6",
+        "title": "Great Isaiah Scroll (1QIsa-a)"
+      },
+      {
+        "id": "dead-sea-scrolls-7",
+        "title": "Melchizedek Document (11Q13)"
+      },
+      {
+        "id": "dead-sea-scrolls-8",
+        "title": "New Jerusalem Text"
+      },
+      {
+        "id": "dead-sea-scrolls-9",
+        "title": "Pesher Habakkuk (1QpHab)"
+      },
+      {
+        "id": "dead-sea-scrolls-10",
+        "title": "Rule of the Blessing (1QSb)"
+      },
+      {
+        "id": "dead-sea-scrolls-11",
+        "title": "Rule of the Congregation (1QSa)"
+      },
+      {
+        "id": "dead-sea-scrolls-12",
+        "title": "Songs of the Sabbath Sacrifice (4Q400–407, 11Q17)"
+      },
+      {
+        "id": "dead-sea-scrolls-13",
+        "title": "Songs of the Sage (4Q510–511)"
+      },
+      {
+        "id": "dead-sea-scrolls-14",
+        "title": "Temple Scroll (11Q19)"
+      },
+      {
+        "id": "dead-sea-scrolls-15",
+        "title": "Thanksgiving Hymns (Hodayot, 1QH)"
+      },
+      {
+        "id": "dead-sea-scrolls-16",
+        "title": "The Book of Giants (Qumran fragments)"
+      },
+      {
+        "id": "dead-sea-scrolls-17",
+        "title": "War Scroll (1QM)"
+      },
+      {
+        "id": "dead-sea-scrolls-18",
+        "title": "Words of the Luminaries (4Q504)"
+      }
+    ]
+  },
+  {
+    "slug": "dion-fortune",
+    "name": "Dion Fortune",
+    "subtitle": "British occultist, novelist, and founder of the Society of the Inner Light (1890–1946).",
+    "books": [
+      {
+        "id": "dion-fortune-1",
+        "title": "Applied Magic",
+        "meta": "1962"
+      },
+      {
+        "id": "dion-fortune-2",
+        "title": "Aspects of Occultism",
+        "meta": "1962"
+      },
+      {
+        "id": "dion-fortune-3",
+        "title": "Moon Magic",
+        "meta": "1957"
+      },
+      {
+        "id": "dion-fortune-4",
+        "title": "Mystical Meditations on the Collects",
+        "meta": "1930"
+      },
+      {
+        "id": "dion-fortune-5",
+        "title": "Practical Occultism in Daily Life",
+        "meta": "1935"
+      },
+      {
+        "id": "dion-fortune-6",
+        "title": "Psychic Self-Defense",
+        "meta": "1930"
+      },
+      {
+        "id": "dion-fortune-7",
+        "title": "Sane Occultism",
+        "meta": "1929"
+      },
+      {
+        "id": "dion-fortune-8",
+        "title": "Spiritualism in the Light of Occult Science",
+        "meta": "1931"
+      },
+      {
+        "id": "dion-fortune-9",
+        "title": "The Cosmic Doctrine",
+        "meta": "1949"
+      },
+      {
+        "id": "dion-fortune-10",
+        "title": "The Demon Lover",
+        "meta": "1927"
+      },
+      {
+        "id": "dion-fortune-11",
+        "title": "The Esoteric Orders and Their Work",
+        "meta": "1928"
+      },
+      {
+        "id": "dion-fortune-12",
+        "title": "The Esoteric Philosophy of Love and Marriage",
+        "meta": "1924"
+      },
+      {
+        "id": "dion-fortune-13",
+        "title": "The Goat-Foot God",
+        "meta": "1936"
+      },
+      {
+        "id": "dion-fortune-14",
+        "title": "The Machinery of the Mind",
+        "meta": "1922"
+      },
+      {
+        "id": "dion-fortune-15",
+        "title": "The Mystical Qabalah",
+        "meta": "1935"
+      },
+      {
+        "id": "dion-fortune-16",
+        "title": "The Sea Priestess",
+        "meta": "1938"
+      },
+      {
+        "id": "dion-fortune-17",
+        "title": "The Secrets of Dr. Taverner",
+        "meta": "1926"
+      },
+      {
+        "id": "dion-fortune-18",
+        "title": "The Training and Work of an Initiate",
+        "meta": "1930"
+      },
+      {
+        "id": "dion-fortune-19",
+        "title": "The Winged Bull",
+        "meta": "1935"
+      },
+      {
+        "id": "dion-fortune-20",
+        "title": "Through the Gates of Death",
+        "meta": "1932"
+      }
+    ]
+  },
+  {
     "slug": "egyptian-books",
     "name": "Egyptian Books",
     "subtitle": "Ancient Egyptian funerary, wisdom, and sacred texts. Add more titles anytime using the button below.",
@@ -694,6 +1245,103 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "eliphas-levi-15",
         "title": "The Magical Ritual of the Sanctum Regnum",
         "meta": "1896"
+      }
+    ]
+  },
+  {
+    "slug": "emanuel-swedenborg",
+    "name": "Emanuel Swedenborg",
+    "subtitle": "Swedish scientist, theologian, and visionary (1688–1772).",
+    "books": [
+      {
+        "id": "emanuel-swedenborg-1",
+        "title": "Apocalypse Explained",
+        "meta": "Posthumous"
+      },
+      {
+        "id": "emanuel-swedenborg-2",
+        "title": "Apocalypse Revealed",
+        "meta": "1766"
+      },
+      {
+        "id": "emanuel-swedenborg-3",
+        "title": "Arcana Coelestia (Heavenly Mysteries)",
+        "meta": "1749–1756"
+      },
+      {
+        "id": "emanuel-swedenborg-4",
+        "title": "Conjugial Love",
+        "meta": "1768"
+      },
+      {
+        "id": "emanuel-swedenborg-5",
+        "title": "Divine Love and Wisdom",
+        "meta": "1763"
+      },
+      {
+        "id": "emanuel-swedenborg-6",
+        "title": "Divine Providence",
+        "meta": "1764"
+      },
+      {
+        "id": "emanuel-swedenborg-7",
+        "title": "Earths in the Universe",
+        "meta": "1758"
+      },
+      {
+        "id": "emanuel-swedenborg-8",
+        "title": "Heaven and Hell",
+        "meta": "1758"
+      },
+      {
+        "id": "emanuel-swedenborg-9",
+        "title": "Spiritual Diary (Spiritual Experiences)",
+        "meta": "Posthumous"
+      },
+      {
+        "id": "emanuel-swedenborg-10",
+        "title": "The Doctrine of Faith",
+        "meta": "1763"
+      },
+      {
+        "id": "emanuel-swedenborg-11",
+        "title": "The Doctrine of Life",
+        "meta": "1763"
+      },
+      {
+        "id": "emanuel-swedenborg-12",
+        "title": "The Doctrine of the Lord",
+        "meta": "1763"
+      },
+      {
+        "id": "emanuel-swedenborg-13",
+        "title": "The Doctrine of the Sacred Scripture",
+        "meta": "1763"
+      },
+      {
+        "id": "emanuel-swedenborg-14",
+        "title": "The Last Judgment",
+        "meta": "1758"
+      },
+      {
+        "id": "emanuel-swedenborg-15",
+        "title": "The New Jerusalem and Its Heavenly Doctrine",
+        "meta": "1758"
+      },
+      {
+        "id": "emanuel-swedenborg-16",
+        "title": "The White Horse",
+        "meta": "1758"
+      },
+      {
+        "id": "emanuel-swedenborg-17",
+        "title": "The Worship and Love of God",
+        "meta": "1745"
+      },
+      {
+        "id": "emanuel-swedenborg-18",
+        "title": "True Christian Religion",
+        "meta": "1771"
       }
     ]
   },
@@ -813,6 +1461,190 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "francis-bacon-4",
         "title": "Valerius Terminus of the Interpretation of Nature",
         "meta": "1603"
+      }
+    ]
+  },
+  {
+    "slug": "gurdjieff-ouspensky",
+    "name": "G. I. Gurdjieff & P. D. Ouspensky",
+    "subtitle": "Writings of G. I. Gurdjieff and his pupil P. D. Ouspensky on the Fourth Way.",
+    "books": [
+      {
+        "id": "gurdjieff-ouspensky-1",
+        "title": "A Further Record (by Ouspensky)",
+        "meta": "1986"
+      },
+      {
+        "id": "gurdjieff-ouspensky-2",
+        "title": "A New Model of the Universe (by Ouspensky)",
+        "meta": "1931"
+      },
+      {
+        "id": "gurdjieff-ouspensky-3",
+        "title": "All and Everything: Beelzebub's Tales to His Grandson (by Gurdjieff)",
+        "meta": "1950"
+      },
+      {
+        "id": "gurdjieff-ouspensky-4",
+        "title": "Conscience: The Search for Truth (by Ouspensky)",
+        "meta": "1979"
+      },
+      {
+        "id": "gurdjieff-ouspensky-5",
+        "title": "In Search of the Miraculous (by Ouspensky)",
+        "meta": "1949"
+      },
+      {
+        "id": "gurdjieff-ouspensky-6",
+        "title": "Life Is Real Only Then, When 'I Am' (by Gurdjieff)",
+        "meta": "1975"
+      },
+      {
+        "id": "gurdjieff-ouspensky-7",
+        "title": "Meetings with Remarkable Men (by Gurdjieff)",
+        "meta": "1963"
+      },
+      {
+        "id": "gurdjieff-ouspensky-8",
+        "title": "Strange Life of Ivan Osokin (by Ouspensky)",
+        "meta": "1947"
+      },
+      {
+        "id": "gurdjieff-ouspensky-9",
+        "title": "Talks with a Devil (by Ouspensky)",
+        "meta": "1972"
+      },
+      {
+        "id": "gurdjieff-ouspensky-10",
+        "title": "Tertium Organum (by Ouspensky)",
+        "meta": "1912"
+      },
+      {
+        "id": "gurdjieff-ouspensky-11",
+        "title": "The Fourth Dimension (by Ouspensky)",
+        "meta": "1909"
+      },
+      {
+        "id": "gurdjieff-ouspensky-12",
+        "title": "The Fourth Way (by Ouspensky)",
+        "meta": "1957"
+      },
+      {
+        "id": "gurdjieff-ouspensky-13",
+        "title": "The Herald of Coming Good (by Gurdjieff)",
+        "meta": "1933"
+      },
+      {
+        "id": "gurdjieff-ouspensky-14",
+        "title": "The Psychology of Man's Possible Evolution (by Ouspensky)",
+        "meta": "1950"
+      },
+      {
+        "id": "gurdjieff-ouspensky-15",
+        "title": "The Struggle of the Magicians (by Gurdjieff)",
+        "meta": "Ballet scenario"
+      },
+      {
+        "id": "gurdjieff-ouspensky-16",
+        "title": "The Symbolism of the Tarot (by Ouspensky)",
+        "meta": "1913"
+      },
+      {
+        "id": "gurdjieff-ouspensky-17",
+        "title": "Views from the Real World (by Gurdjieff)",
+        "meta": "1973"
+      }
+    ]
+  },
+  {
+    "slug": "giordano-bruno",
+    "name": "Giordano Bruno",
+    "subtitle": "Italian philosopher, Dominican friar, and Hermetic thinker (1548–1600).",
+    "books": [
+      {
+        "id": "giordano-bruno-1",
+        "title": "Ars Reminiscendi (The Art of Memory)",
+        "meta": "1583"
+      },
+      {
+        "id": "giordano-bruno-2",
+        "title": "Cabala del Cavallo Pegaseo (The Cabala of Pegasus)",
+        "meta": "1585"
+      },
+      {
+        "id": "giordano-bruno-3",
+        "title": "Cantus Circaeus (Circe's Incantation)",
+        "meta": "1582"
+      },
+      {
+        "id": "giordano-bruno-4",
+        "title": "De Gli Eroici Furori (The Heroic Frenzies)",
+        "meta": "1585"
+      },
+      {
+        "id": "giordano-bruno-5",
+        "title": "De Imaginum, Signorum et Idearum Compositione",
+        "meta": "1591"
+      },
+      {
+        "id": "giordano-bruno-6",
+        "title": "De Immenso et Innumerabilibus (On the Immense and the Numberless)",
+        "meta": "1591"
+      },
+      {
+        "id": "giordano-bruno-14",
+        "title": "De l'Infinito, Universo e Mondi (On the Infinite Universe and Worlds)",
+        "meta": "1584"
+      },
+      {
+        "id": "giordano-bruno-13",
+        "title": "De la Causa, Principio et Uno (Cause, Principle and Unity)",
+        "meta": "1584"
+      },
+      {
+        "id": "giordano-bruno-7",
+        "title": "De Magia (On Magic)",
+        "meta": "Manuscript"
+      },
+      {
+        "id": "giordano-bruno-8",
+        "title": "De Monade, Numero et Figura (On the Monad, Number and Figure)",
+        "meta": "1591"
+      },
+      {
+        "id": "giordano-bruno-9",
+        "title": "De Umbris Idearum (On the Shadows of Ideas)",
+        "meta": "1582"
+      },
+      {
+        "id": "giordano-bruno-10",
+        "title": "De Vinculis in Genere (On Bonds in General)",
+        "meta": "Manuscript"
+      },
+      {
+        "id": "giordano-bruno-11",
+        "title": "Il Candelaio (The Candlebearer)",
+        "meta": "1582"
+      },
+      {
+        "id": "giordano-bruno-12",
+        "title": "La Cena de le Ceneri (The Ash Wednesday Supper)",
+        "meta": "1584"
+      },
+      {
+        "id": "giordano-bruno-15",
+        "title": "Sigillus Sigillorum (The Seal of Seals)",
+        "meta": "1583"
+      },
+      {
+        "id": "giordano-bruno-16",
+        "title": "Spaccio de la Bestia Trionfante (The Expulsion of the Triumphant Beast)",
+        "meta": "1584"
+      },
+      {
+        "id": "giordano-bruno-17",
+        "title": "Summa Terminorum Metaphysicorum",
+        "meta": "1609"
       }
     ]
   },
@@ -1248,6 +2080,176 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "iamblichus",
+    "name": "Iamblichus",
+    "subtitle": "Syrian Neoplatonist philosopher and theurgist (c. 245 – c. 325).",
+    "books": [
+      {
+        "id": "iamblichus-1",
+        "title": "Commentary on Nicomachus's Introduction to Arithmetic"
+      },
+      {
+        "id": "iamblichus-2",
+        "title": "On the General Science of Mathematics (De Communi Mathematica Scientia)"
+      },
+      {
+        "id": "iamblichus-3",
+        "title": "On the Mysteries of the Egyptians, Chaldeans, and Assyrians (De Mysteriis)"
+      },
+      {
+        "id": "iamblichus-4",
+        "title": "On the Pythagorean Life (De Vita Pythagorica)"
+      },
+      {
+        "id": "iamblichus-5",
+        "title": "Protrepticus (Exhortation to Philosophy)"
+      },
+      {
+        "id": "iamblichus-6",
+        "title": "The Theology of Arithmetic (attributed to Iamblichus)"
+      }
+    ]
+  },
+  {
+    "slug": "israel-regardie",
+    "name": "Israel Regardie",
+    "subtitle": "British-American occultist, writer, and former secretary to Aleister Crowley (1907–1985).",
+    "books": [
+      {
+        "id": "israel-regardie-1",
+        "title": "A Garden of Pomegranates",
+        "meta": "1932"
+      },
+      {
+        "id": "israel-regardie-2",
+        "title": "Be Yourself: The Art of Relaxation",
+        "meta": "1965"
+      },
+      {
+        "id": "israel-regardie-3",
+        "title": "Foundations of Practical Magic",
+        "meta": "1979"
+      },
+      {
+        "id": "israel-regardie-4",
+        "title": "My Rosicrucian Adventure",
+        "meta": "1936"
+      },
+      {
+        "id": "israel-regardie-5",
+        "title": "The Art and Meaning of Magic",
+        "meta": "1964"
+      },
+      {
+        "id": "israel-regardie-6",
+        "title": "The Art of True Healing",
+        "meta": "1932"
+      },
+      {
+        "id": "israel-regardie-7",
+        "title": "The Complete Golden Dawn System of Magic",
+        "meta": "1984"
+      },
+      {
+        "id": "israel-regardie-8",
+        "title": "The Eye in the Triangle",
+        "meta": "1970"
+      },
+      {
+        "id": "israel-regardie-9",
+        "title": "The Golden Dawn",
+        "meta": "1937–1940"
+      },
+      {
+        "id": "israel-regardie-10",
+        "title": "The Middle Pillar",
+        "meta": "1938"
+      },
+      {
+        "id": "israel-regardie-11",
+        "title": "The One Year Manual",
+        "meta": "1976"
+      },
+      {
+        "id": "israel-regardie-12",
+        "title": "The Philosopher's Stone",
+        "meta": "1938"
+      },
+      {
+        "id": "israel-regardie-13",
+        "title": "The Romance of Metaphysics",
+        "meta": "1945"
+      },
+      {
+        "id": "israel-regardie-14",
+        "title": "The Tree of Life: A Study in Magic",
+        "meta": "1932"
+      },
+      {
+        "id": "israel-regardie-15",
+        "title": "Twelve Steps to Spiritual Enlightenment",
+        "meta": "1969"
+      }
+    ]
+  },
+  {
+    "slug": "jakob-bohme",
+    "name": "Jakob Böhme",
+    "subtitle": "German Lutheran mystic and theosopher (1575–1624).",
+    "books": [
+      {
+        "id": "jakob-bohme-1",
+        "title": "Aurora (Die Morgenröte im Aufgang)",
+        "meta": "1612"
+      },
+      {
+        "id": "jakob-bohme-2",
+        "title": "De Signatura Rerum (The Signature of All Things)",
+        "meta": "1621"
+      },
+      {
+        "id": "jakob-bohme-3",
+        "title": "De Tribus Principiis (The Three Principles of the Divine Essence)",
+        "meta": "1619"
+      },
+      {
+        "id": "jakob-bohme-4",
+        "title": "Forty Questions of the Soul",
+        "meta": "1620"
+      },
+      {
+        "id": "jakob-bohme-5",
+        "title": "Mysterium Magnum",
+        "meta": "1623"
+      },
+      {
+        "id": "jakob-bohme-6",
+        "title": "Of the Incarnation of Jesus Christ",
+        "meta": "1620"
+      },
+      {
+        "id": "jakob-bohme-7",
+        "title": "Six Theosophic Points",
+        "meta": "1620"
+      },
+      {
+        "id": "jakob-bohme-8",
+        "title": "The Clavis (Key)",
+        "meta": "1624"
+      },
+      {
+        "id": "jakob-bohme-9",
+        "title": "The Threefold Life of Man",
+        "meta": "1620"
+      },
+      {
+        "id": "jakob-bohme-10",
+        "title": "The Way to Christ",
+        "meta": "1624"
+      }
+    ]
+  },
+  {
     "slug": "johannes-kepler",
     "name": "Johannes Kepler",
     "subtitle": "German astronomer, mathematician, and natural philosopher (1571–1630).",
@@ -1363,6 +2365,53 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "johannes-reuchlin-1",
         "title": "Vocabularius Breviloquus",
         "meta": "1475"
+      }
+    ]
+  },
+  {
+    "slug": "john-dee",
+    "name": "John Dee",
+    "subtitle": "English mathematician, astronomer, and advisor to Queen Elizabeth I (1527–1608/09).",
+    "books": [
+      {
+        "id": "john-dee-1",
+        "title": "A True & Faithful Relation of What Passed for Many Yeers Between Dr. John Dee and Some Spirits",
+        "meta": "1659"
+      },
+      {
+        "id": "john-dee-2",
+        "title": "Compendious Rehearsal",
+        "meta": "1592"
+      },
+      {
+        "id": "john-dee-3",
+        "title": "Five Books of Mystery (Mysteriorum Libri Quinque)",
+        "meta": "1581–1583"
+      },
+      {
+        "id": "john-dee-4",
+        "title": "General and Rare Memorials Pertayning to the Perfect Arte of Navigation",
+        "meta": "1577"
+      },
+      {
+        "id": "john-dee-5",
+        "title": "Mathematicall Praeface to Euclid's Elements",
+        "meta": "1570"
+      },
+      {
+        "id": "john-dee-6",
+        "title": "Monas Hieroglyphica",
+        "meta": "1564"
+      },
+      {
+        "id": "john-dee-7",
+        "title": "Propaedeumata Aphoristica",
+        "meta": "1558"
+      },
+      {
+        "id": "john-dee-8",
+        "title": "The Private Diary of Dr. John Dee",
+        "meta": "1842"
       }
     ]
   },
@@ -1759,6 +2808,129 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "philo-of-alexandria",
+    "name": "Philo of Alexandria",
+    "subtitle": "Hellenistic Jewish philosopher who blended Greek philosophy and Jewish scripture (c. 20 BCE – c. 50 CE).",
+    "books": [
+      {
+        "id": "philo-of-alexandria-1",
+        "title": "Allegorical Interpretation (Legum Allegoriae)"
+      },
+      {
+        "id": "philo-of-alexandria-2",
+        "title": "Every Good Man Is Free"
+      },
+      {
+        "id": "philo-of-alexandria-3",
+        "title": "Flaccus (In Flaccum)"
+      },
+      {
+        "id": "philo-of-alexandria-4",
+        "title": "Hypothetica"
+      },
+      {
+        "id": "philo-of-alexandria-5",
+        "title": "On Abraham"
+      },
+      {
+        "id": "philo-of-alexandria-6",
+        "title": "On Dreams"
+      },
+      {
+        "id": "philo-of-alexandria-7",
+        "title": "On Drunkenness"
+      },
+      {
+        "id": "philo-of-alexandria-8",
+        "title": "On Flight and Finding"
+      },
+      {
+        "id": "philo-of-alexandria-9",
+        "title": "On Husbandry"
+      },
+      {
+        "id": "philo-of-alexandria-10",
+        "title": "On Joseph"
+      },
+      {
+        "id": "philo-of-alexandria-11",
+        "title": "On Providence"
+      },
+      {
+        "id": "philo-of-alexandria-12",
+        "title": "On Rewards and Punishments"
+      },
+      {
+        "id": "philo-of-alexandria-13",
+        "title": "On Sobriety"
+      },
+      {
+        "id": "philo-of-alexandria-14",
+        "title": "On the Change of Names"
+      },
+      {
+        "id": "philo-of-alexandria-15",
+        "title": "On the Cherubim"
+      },
+      {
+        "id": "philo-of-alexandria-16",
+        "title": "On the Confusion of Tongues"
+      },
+      {
+        "id": "philo-of-alexandria-17",
+        "title": "On the Contemplative Life"
+      },
+      {
+        "id": "philo-of-alexandria-18",
+        "title": "On the Creation of the World (De Opificio Mundi)"
+      },
+      {
+        "id": "philo-of-alexandria-19",
+        "title": "On the Decalogue"
+      },
+      {
+        "id": "philo-of-alexandria-20",
+        "title": "On the Embassy to Gaius (De Legatione ad Gaium)"
+      },
+      {
+        "id": "philo-of-alexandria-21",
+        "title": "On the Eternity of the World"
+      },
+      {
+        "id": "philo-of-alexandria-22",
+        "title": "On the Giants"
+      },
+      {
+        "id": "philo-of-alexandria-23",
+        "title": "On the Life of Moses"
+      },
+      {
+        "id": "philo-of-alexandria-24",
+        "title": "On the Migration of Abraham"
+      },
+      {
+        "id": "philo-of-alexandria-25",
+        "title": "On the Posterity of Cain"
+      },
+      {
+        "id": "philo-of-alexandria-26",
+        "title": "On the Preliminary Studies"
+      },
+      {
+        "id": "philo-of-alexandria-27",
+        "title": "On the Special Laws"
+      },
+      {
+        "id": "philo-of-alexandria-28",
+        "title": "Questions and Answers on Genesis and Exodus"
+      },
+      {
+        "id": "philo-of-alexandria-29",
+        "title": "Who Is the Heir of Divine Things?"
+      }
+    ]
+  },
+  {
     "slug": "plato",
     "name": "Plato",
     "subtitle": "Classical Greek philosopher and founder of the Academy in Athens (c. 428–348 BC).",
@@ -1932,6 +3104,118 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "plotinus",
+    "name": "Plotinus",
+    "subtitle": "Hellenistic Platonist philosopher and founder of Neoplatonism (c. 204/5 – 270 CE).",
+    "books": [
+      {
+        "id": "plotinus-1",
+        "title": "Fifth Ennead (Intellect and the One)"
+      },
+      {
+        "id": "plotinus-2",
+        "title": "First Ennead (Ethics and Human Nature)"
+      },
+      {
+        "id": "plotinus-3",
+        "title": "Fourth Ennead (The Soul)"
+      },
+      {
+        "id": "plotinus-4",
+        "title": "On the Life of Plotinus and the Order of His Books (by Porphyry)",
+        "meta": "Introduction to the Enneads"
+      },
+      {
+        "id": "plotinus-5",
+        "title": "Second Ennead (The Physical World)"
+      },
+      {
+        "id": "plotinus-6",
+        "title": "Sixth Ennead (Being, Numbers and the Good)"
+      },
+      {
+        "id": "plotinus-7",
+        "title": "The Enneads",
+        "meta": "Complete work in six Enneads"
+      },
+      {
+        "id": "plotinus-8",
+        "title": "Third Ennead (Fate, Providence and Time)"
+      }
+    ]
+  },
+  {
+    "slug": "proclus",
+    "name": "Proclus",
+    "subtitle": "Neoplatonist philosopher and head of Plato's Academy in Athens (412–485).",
+    "books": [
+      {
+        "id": "proclus-1",
+        "title": "Commentary on Euclid's Elements, Book I"
+      },
+      {
+        "id": "proclus-2",
+        "title": "Commentary on Plato's Alcibiades"
+      },
+      {
+        "id": "proclus-3",
+        "title": "Commentary on Plato's Cratylus"
+      },
+      {
+        "id": "proclus-4",
+        "title": "Commentary on Plato's Parmenides"
+      },
+      {
+        "id": "proclus-5",
+        "title": "Commentary on Plato's Republic"
+      },
+      {
+        "id": "proclus-6",
+        "title": "Commentary on Plato's Timaeus"
+      },
+      {
+        "id": "proclus-7",
+        "title": "Commentary on the Chaldean Oracles (fragments)"
+      },
+      {
+        "id": "proclus-8",
+        "title": "Elements of Physics"
+      },
+      {
+        "id": "proclus-9",
+        "title": "Elements of Theology"
+      },
+      {
+        "id": "proclus-10",
+        "title": "Hymns"
+      },
+      {
+        "id": "proclus-11",
+        "title": "On Providence and Fate"
+      },
+      {
+        "id": "proclus-12",
+        "title": "On the Eternity of the World"
+      },
+      {
+        "id": "proclus-13",
+        "title": "On the Existence of Evils"
+      },
+      {
+        "id": "proclus-14",
+        "title": "On the Hieratic Art"
+      },
+      {
+        "id": "proclus-15",
+        "title": "Platonic Theology"
+      },
+      {
+        "id": "proclus-16",
+        "title": "Ten Problems Concerning Providence"
+      }
+    ]
+  },
+  {
     "slug": "pythagoras",
     "name": "Pythagoras",
     "subtitle": "Ancient Ionian Greek philosopher and mathematician (c. 570–495 BC). Pythagoras left no surviving writings of his own; these are the classical attributed texts and primary biographies.",
@@ -2036,6 +3320,90 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     ]
   },
   {
+    "slug": "rosicrucian-manifestos",
+    "name": "Rosicrucian Manifestos",
+    "subtitle": "Foundational Rosicrucian texts of the early 17th century and later Rosicrucian compilations.",
+    "books": [
+      {
+        "id": "rosicrucian-manifestos-1",
+        "title": "Confessio Fraternitatis",
+        "meta": "1615"
+      },
+      {
+        "id": "rosicrucian-manifestos-2",
+        "title": "Fama Fraternitatis",
+        "meta": "1614"
+      },
+      {
+        "id": "rosicrucian-manifestos-3",
+        "title": "Secret Symbols of the Rosicrucians (Geheime Figuren der Rosenkreuzer)",
+        "meta": "1785"
+      },
+      {
+        "id": "rosicrucian-manifestos-4",
+        "title": "The Chymical Wedding of Christian Rosenkreutz",
+        "meta": "1616"
+      }
+    ]
+  },
+  {
+    "slug": "rudolf-steiner",
+    "name": "Rudolf Steiner",
+    "subtitle": "Austrian philosopher, esotericist, and founder of anthroposophy (1861–1925).",
+    "books": [
+      {
+        "id": "rudolf-steiner-1",
+        "title": "An Outline of Esoteric Science",
+        "meta": "1910"
+      },
+      {
+        "id": "rudolf-steiner-2",
+        "title": "Christianity as Mystical Fact",
+        "meta": "1902"
+      },
+      {
+        "id": "rudolf-steiner-3",
+        "title": "Cosmic Memory: Prehistory of Earth and Man",
+        "meta": "1904"
+      },
+      {
+        "id": "rudolf-steiner-4",
+        "title": "Four Mystery Dramas",
+        "meta": "1910–1913"
+      },
+      {
+        "id": "rudolf-steiner-5",
+        "title": "Goethe's Conception of the World",
+        "meta": "1897"
+      },
+      {
+        "id": "rudolf-steiner-6",
+        "title": "How to Know Higher Worlds",
+        "meta": "1904–1905"
+      },
+      {
+        "id": "rudolf-steiner-7",
+        "title": "Intuitive Thinking as a Spiritual Path (The Philosophy of Freedom)",
+        "meta": "1894"
+      },
+      {
+        "id": "rudolf-steiner-8",
+        "title": "Mysticism at the Dawn of the Modern Age",
+        "meta": "1901"
+      },
+      {
+        "id": "rudolf-steiner-9",
+        "title": "Theosophy: An Introduction to the Spiritual Processes in Human Life",
+        "meta": "1904"
+      },
+      {
+        "id": "rudolf-steiner-10",
+        "title": "Truth and Knowledge",
+        "meta": "1892"
+      }
+    ]
+  },
+  {
     "slug": "socrates",
     "name": "Socrates",
     "subtitle": "Classical Greek philosopher (c. 470–399 BC). Socrates left no surviving writings of his own; these are the primary classical works recording his teachings.",
@@ -2134,6 +3502,80 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "socrates-passage-unexamined",
         "title": "The Unexamined Life Is Not Worth Living (Passages)",
         "meta": "Plato's Apology"
+      }
+    ]
+  },
+  {
+    "slug": "stoics",
+    "name": "Stoics",
+    "subtitle": "Principal surviving works of the Stoic philosophers.",
+    "books": [
+      {
+        "id": "stoics-1",
+        "title": "Discourses (by Epictetus)"
+      },
+      {
+        "id": "stoics-2",
+        "title": "Enchiridion (by Epictetus)"
+      },
+      {
+        "id": "stoics-3",
+        "title": "Fragments of Hierocles the Stoic"
+      },
+      {
+        "id": "stoics-4",
+        "title": "Lectures and Sayings (by Musonius Rufus)"
+      },
+      {
+        "id": "stoics-5",
+        "title": "Letters from a Stoic (Epistulae Morales, by Seneca)"
+      },
+      {
+        "id": "stoics-6",
+        "title": "Meditations (by Marcus Aurelius)"
+      },
+      {
+        "id": "stoics-7",
+        "title": "Natural Questions (by Seneca)"
+      },
+      {
+        "id": "stoics-8",
+        "title": "On Anger (by Seneca)"
+      },
+      {
+        "id": "stoics-9",
+        "title": "On Benefits (by Seneca)"
+      },
+      {
+        "id": "stoics-10",
+        "title": "On Clemency (by Seneca)"
+      },
+      {
+        "id": "stoics-11",
+        "title": "On Duties (De Officiis, by Cicero)",
+        "meta": "Stoic source: Panaetius"
+      },
+      {
+        "id": "stoics-12",
+        "title": "On Moral Ends (De Finibus, Book III, by Cicero)",
+        "meta": "Stoic ethics exposition"
+      },
+      {
+        "id": "stoics-13",
+        "title": "On the Happy Life (by Seneca)"
+      },
+      {
+        "id": "stoics-14",
+        "title": "On the Nature of the Gods (Book II, by Cicero)",
+        "meta": "Stoic theology exposition"
+      },
+      {
+        "id": "stoics-15",
+        "title": "On the Shortness of Life (by Seneca)"
+      },
+      {
+        "id": "stoics-16",
+        "title": "On Tranquility of Mind (by Seneca)"
       }
     ]
   },
