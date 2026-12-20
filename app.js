@@ -9,6 +9,14 @@
 
     var AUTHORS = window.JACOBS_CHECKLIST_AUTHORS || [];
 
+    // Alphabetical sort (A–Z), accent- and case-insensitive
+    function compareAlpha(a, b) {
+        return String(a || "").localeCompare(String(b || ""), "en", { sensitivity: "base" });
+    }
+
+    // Keep the author grid in A–Z order even if authors are added later
+    AUTHORS = AUTHORS.slice().sort(function (a, b) { return compareAlpha(a.name, b.name); });
+
     function loadState() {
         try {
             var raw = localStorage.getItem(STATE_KEY);
@@ -33,7 +41,8 @@
 
     function getBooksForAuthor(author, state) {
         var extra = Array.isArray(state.custom[author.slug]) ? state.custom[author.slug] : [];
-        return author.books.concat(extra);
+        // Always return books (including custom additions) in A–Z order
+        return author.books.concat(extra).sort(function (a, b) { return compareAlpha(a.title, b.title); });
     }
 
     function getCompletedSet(slug, state) {
