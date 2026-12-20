@@ -455,10 +455,22 @@ h1 {
     border-color: #8BE0A2;
 }
 
-/* ===== Tabs (Checklist / Complete) ===== */
+/* ===== Tabs (Checklist / Starred / Complete) ===== */
+.home-tabs { grid-template-columns: 1fr 1fr; }
+.tabs-bar .tab-btn { padding: 12px 6px; gap: 6px; }
+.book-row.starred-row { grid-template-columns: minmax(0, 1fr) 42px; }
+.starred-row .book-main { grid-column: 1; }
+.starred-row .star-toggle { grid-column: 2; }
+.author-label-link { color: var(--accent-color); font-weight: 700; text-decoration: none; }
+.author-label-link:hover { text-decoration: underline; }
+[hidden] { display: none !important; }
+@media (max-width: 400px) {
+    .tabs-bar .tab-btn { font-size: 14.5px; }
+    .tabs-bar .tab-count { font-size: 12px; padding: 2px 6px; }
+}
 .tabs-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     background: var(--light-bg);
     border: 1px solid var(--border-color);
@@ -563,14 +575,18 @@ h1 {
     flex-direction: column;
     gap: 10px;
 }
+/* Grid keeps the checkmark in its own fixed left column, so wrapped title
+   lines always start under the title text and never under the checkmark. */
 .book-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 8px;
     background: var(--light-bg);
     border: 1.5px solid var(--border-color);
     border-radius: 14px;
-    padding: 12px 14px;
+    padding: 12px 12px;
     transition: border-color .18s, background .18s;
 }
 .book-row.checked {
@@ -579,7 +595,10 @@ h1 {
 }
 
 .check-toggle {
+    grid-column: 1;
+    grid-row: 1;
     flex: none;
+    flex-shrink: 0;
     width: 42px;
     height: 42px;
     border-radius: 12px;
@@ -607,29 +626,105 @@ h1 {
 }
 
 .book-main {
-    flex: 1 1 auto;
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
-    cursor: pointer;
+    align-self: center;
 }
 .book-title {
     font-size: 16px;
     font-weight: 600;
     color: var(--text-color);
     line-height: 1.35;
+    overflow-wrap: anywhere;
     word-wrap: break-word;
+}
+.book-title-link {
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+    padding: 2px 0;
+    -webkit-tap-highlight-color: rgba(212, 84, 21, .18);
+}
+.book-title-link:hover,
+.book-title-link:focus-visible {
+    color: var(--accent-color);
+    border-bottom-style: solid;
+}
+.book-title-link::after {
+    content: " \2197";
+    font-size: .72em;
+    color: var(--accent-color);
+    opacity: .75;
+    white-space: nowrap;
 }
 .book-meta {
     display: block;
-    margin-top: 2px;
+    margin-top: 3px;
     font-size: 13px;
     color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+/* Star (priority) button */
+.star-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--muted-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.star-toggle:hover { border-color: #E0A526; color: #C98A12; }
+.star-toggle:active { transform: scale(.94); }
+.star-toggle.starred {
+    color: #B8740A;
+    background: #FFF3D6;
+    border-color: #E8B84A;
+    text-shadow: 0 0 10px rgba(232, 168, 40, .45);
+}
+html.dark-mode .star-toggle.starred,
+body.dark-mode .star-toggle.starred {
+    color: #FFC857;
+    background: #3A2A10;
+    border-color: #B8862A;
+    text-shadow: 0 0 12px rgba(255, 200, 87, .55);
+}
+
+.status-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.status-badge.complete {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
 }
 
 .row-actions {
-    flex: none;
+    grid-column: 2 / 4;
+    grid-row: 2;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 6px;
+    min-width: 0;
 }
 .row-move-btn {
     background: var(--btn-grad);
@@ -760,8 +855,8 @@ body.dark-mode .main-menu-btn {
 @media (max-width: 480px) {
     h1 { font-size: 29px; }
     .container { width: calc(100% - 18px); padding: 16px 12px 14px; }
-    .book-row { flex-wrap: wrap; }
-    .row-actions { width: 100%; justify-content: flex-end; padding-left: 54px; }
+    .book-row { grid-template-columns: 40px minmax(0, 1fr) 40px; column-gap: 10px; padding: 10px 10px; }
+    .check-toggle, .star-toggle { width: 40px; height: 40px; }
 }
 @media (min-width: 640px) {
     h1 { font-size: 42px; }
