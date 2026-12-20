@@ -53,6 +53,7 @@
             <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors <span id="homeAuthorCount" class="tab-count">46</span></button>
             <button id="homeTabStarred" class="tab-btn" type="button" role="tab" aria-selected="false">★ Starred <span id="homeStarredCount" class="tab-count">0</span></button>
             <button id="homeTabComplete" class="tab-btn" type="button" role="tab" aria-selected="false">✓ Complete <span id="homeCompleteCount" class="tab-count">0</span></button>
+            <button id="homeTabKeywords" class="tab-btn" type="button" role="tab" aria-selected="false"># Keywords <span id="homeKeywordCount" class="tab-count">0</span></button>
         </div>
 
         <div class="search-wrap">
@@ -67,6 +68,28 @@
             </div>
             <div id="homeCompletePanel" hidden>
                 <ul id="homeCompleteList" class="book-list"></ul>
+            </div>
+            <div id="homeKeywordsPanel" class="keywords-panel" hidden>
+                <form id="kwCreateForm" class="kw-create-form">
+                    <input id="kwNewInput" class="search-input" type="text" maxlength="40" placeholder="Add a new keyword (e.g. Healing, Prophecy)..." aria-label="Add a new keyword" autocomplete="off">
+                    <button class="kw-add-btn" type="submit">+ Add</button>
+                </form>
+                <div id="kwPills" class="kw-pills" role="group" aria-label="Keywords"></div>
+                <div id="kwSelectedHeader" class="kw-selected-header">
+                    <span id="kwSelectedName" class="kw-selected-name"></span>
+                    <button id="kwDeleteBtn" class="kw-delete-btn" type="button" title="Delete this keyword">× Delete</button>
+                </div>
+                <ul id="kwBookList" class="book-list"></ul>
+                <details id="kwTagger" class="add-book-box kw-tagger">
+                    <summary class="add-book-summary">
+                        <span id="kwTaggerSummary">+ Tag Books to this Keyword</span>
+                        <span aria-hidden="true">&#9662;</span>
+                    </summary>
+                    <div class="kw-tagger-body">
+                        <input id="kwTagSearch" class="search-input" type="search" placeholder="Search all titles..." aria-label="Search all titles to tag">
+                        <ul id="kwTagResults" class="kw-results"></ul>
+                    </div>
+                </details>
             </div>
         </section>
 
