@@ -42,20 +42,28 @@
         <section class="summary-bar" aria-label="Library Progress">
             <div class="summary-row">
                 <span class="summary-label">Overall Library Progress</span>
-                <span id="librarySummaryCount" class="summary-count">0 / 388 Books Complete</span>
+                <span id="librarySummaryCount" class="summary-count">0 / 415 Books Complete</span>
             </div>
             <div class="progress-track" aria-hidden="true">
                 <div id="libraryProgressFill" class="progress-fill"></div>
             </div>
         </section>
 
+        <div class="tabs-bar home-tabs" role="tablist" aria-label="Library views">
+            <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors</button>
+            <button id="homeTabStarred" class="tab-btn" type="button" role="tab" aria-selected="false">★ Starred <span id="homeStarredCount" class="tab-count">0</span></button>
+        </div>
+
         <div class="search-wrap">
             <input id="authorSearch" class="search-input" type="search" placeholder="Filter authors &amp; collections..." aria-label="Filter authors and collections">
         </div>
 
         <section class="volume-section">
-            <h2 class="section-title">Authors &amp; Collections (27)</h2>
+            <h2 id="authorsSectionTitle" class="section-title">Authors &amp; Collections (27)</h2>
             <div id="authorGrid" class="author-grid"></div>
+            <div id="homeStarredPanel" hidden>
+                <ul id="homeStarredList" class="book-list"></ul>
+            </div>
         </section>
 
         <footer class="footer">
@@ -65,6 +73,7 @@
     </main>
 
     <script src="data/authors.js"></script>
+    <script src="data/wiki.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

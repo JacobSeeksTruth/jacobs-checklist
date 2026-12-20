@@ -1,13 +1,15 @@
 /* =====================================================================
-   Jacob's Library Checklist — Interactive State, Tabs, Dark Mode
+   Jacob's Library Checklist — Interactive State, Tabs, Stars, Wiki Links, Dark Mode
    ===================================================================== */
 (function () {
     "use strict";
 
     var DARK_KEY = "jacobsChecklistDarkMode";
     var STATE_KEY = "jacobsChecklistState_v1";
+    var STAR_KEY = "jacobsChecklistStarred";
 
     var AUTHORS = window.JACOBS_CHECKLIST_AUTHORS || [];
+    var WIKI = window.JACOBS_CHECKLIST_WIKI || {};
 
     // Alphabetical sort (A–Z), accent- and case-insensitive
     function compareAlpha(a, b) {
@@ -16,6 +18,11 @@
 
     // Keep the author grid in A–Z order even if authors are added later
     AUTHORS = AUTHORS.slice().sort(function (a, b) { return compareAlpha(a.name, b.name); });
+
+    var COLLECTION_SLUGS = {
+        "egyptian-books": 1, "kabbalah": 1, "biblical-non-canonical": 1, "books-of-solomon": 1,
+        "gnostic-gospels": 1, "hermeticism-hermes": 1
+    };
 
     function loadState() {
         try {
@@ -39,6 +46,23 @@
         }
     }
 
+    // ===== Stars (priority) =====
+    function loadStars() {
+        try {
+            var raw = localStorage.getItem(STAR_KEY);
+            var arr = raw ? JSON.parse(raw) : [];
+            return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+            return new Set();
+        }
+    }
+
+    function saveStars(stars) {
+        try {
+            localStorage.setItem(STAR_KEY, JSON.stringify(Array.from(stars)));
+        } catch (e) {}
+    }
+
     function getBooksForAuthor(author, state) {
         var extra = Array.isArray(state.custom[author.slug]) ? state.custom[author.slug] : [];
         // Always return books (including custom additions) in A–Z order
@@ -48,6 +72,59 @@
     function getCompletedSet(slug, state) {
         var arr = Array.isArray(state.completed[slug]) ? state.completed[slug] : [];
         return new Set(arr);
+    }
+
+    // ===== Wikipedia links =====
+    function wikiArticleUrl(article) {
+        return "https://en.wikipedia.org/wiki/" + encodeURIComponent(String(article).replace(/ /g, "_")).replace(/%2F/g, "/").replace(/%3A/g, ":").replace(/%27/g, "'");
+    }
+
+    function wikiSearchUrl(query) {
+        return "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(query);
+    }
+
+    function wikiUrlFor(book, author) {
+        if (book.wiki) {
+            return /^https:\/\/en\.wikipedia\.org\//.test(book.wiki) ? book.wiki : wikiArticleUrl(book.wiki);
+        }
+        if (WIKI[book.id]) return wikiArticleUrl(WIKI[book.id]);
+        var clean = String(book.title || "").replace(/\s*\(Passages\)\s*/i, " ").replace(/\s*\(by [^)]*\)/i, " ").replace(/\s+/g, " ").trim();
+        var q = clean;
+        if (author && !COLLECTION_SLUGS[author.slug] && clean.toLowerCase().indexOf(author.name.toLowerCase()) === -1) {
+            q = clean + " " + author.name;
+        }
+        return wikiSearchUrl(q);
+    }
+
+    function makeTitleLink(book, author) {
+        var a = document.createElement("a");
+        a.className = "book-title-link";
+        a.href = wikiUrlFor(book, author);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = book.title;
+        a.title = "Open on Wikipedia";
+        a.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        return a;
+    }
+
+    function makeStarButton(book, stars, onChange) {
+        var starred = stars.has(book.id);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-toggle" + (starred ? " starred" : "");
+        btn.setAttribute("aria-pressed", starred ? "true" : "false");
+        btn.setAttribute("aria-label", (starred ? "Unstar " : "Star ") + book.title);
+        btn.title = starred ? "Remove star" : "Star to prioritize";
+        btn.textContent = starred ? "★" : "☆";
+        btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (stars.has(book.id)) stars.delete(book.id);
+            else stars.add(book.id);
+            saveStars(stars);
+            onChange();
+        });
+        return btn;
     }
 
     // ===== Dark Mode =====
@@ -97,9 +174,94 @@
         if (!grid) return;
 
         var state = loadState();
+        var stars = loadStars();
         var searchInput = document.getElementById("authorSearch");
         var summaryCount = document.getElementById("librarySummaryCount");
         var progressFill = document.getElementById("libraryProgressFill");
+        var homeTabAuthors = document.getElementById("homeTabAuthors");
+        var homeTabStarred = document.getElementById("homeTabStarred");
+        var homeStarredCount = document.getElementById("homeStarredCount");
+        var starredPanel = document.getElementById("homeStarredPanel");
+        var starredList = document.getElementById("homeStarredList");
+        var sectionTitle = document.getElementById("authorsSectionTitle");
+        var homeView = "authors";
+
+        function allStarredEntries() {
+            var out = [];
+            AUTHORS.forEach(function (a) {
+                var doneSet = getCompletedSet(a.slug, state);
+                getBooksForAuthor(a, state).forEach(function (b) {
+                    if (stars.has(b.id)) out.push({ book: b, author: a, complete: doneSet.has(b.id) });
+                });
+            });
+            out.sort(function (x, y) {
+                return compareAlpha(x.book.title, y.book.title) || compareAlpha(x.author.name, y.author.name);
+            });
+            return out;
+        }
+
+        function renderStarredPanel() {
+            if (!starredList) return;
+            var entries = allStarredEntries();
+            if (homeStarredCount) homeStarredCount.textContent = String(entries.length);
+            starredList.innerHTML = "";
+            if (entries.length === 0) {
+                var empty = document.createElement("li");
+                empty.className = "empty-state";
+                empty.textContent = "No starred titles yet. Open any author page and tap the ☆ next to a book to prioritize it.";
+                starredList.appendChild(empty);
+                return;
+            }
+            entries.forEach(function (en) {
+                var li = document.createElement("li");
+                li.className = "book-row starred-row";
+
+                var main = document.createElement("div");
+                main.className = "book-main";
+                var titleEl = document.createElement("div");
+                titleEl.className = "book-title";
+                titleEl.appendChild(makeTitleLink(en.book, en.author));
+                main.appendChild(titleEl);
+
+                var meta = document.createElement("span");
+                meta.className = "book-meta";
+                var authorLink = document.createElement("a");
+                authorLink.className = "author-label-link";
+                authorLink.href = "authors/" + en.author.slug + ".html";
+                authorLink.textContent = en.author.name;
+                meta.appendChild(authorLink);
+                if (en.book.meta) meta.appendChild(document.createTextNode(" · " + en.book.meta));
+                if (en.complete) {
+                    var badge = document.createElement("span");
+                    badge.className = "status-badge complete";
+                    badge.textContent = "✓ Complete";
+                    meta.appendChild(badge);
+                }
+                main.appendChild(meta);
+
+                li.appendChild(main);
+                li.appendChild(makeStarButton(en.book, stars, function () { renderStarredPanel(); }));
+                starredList.appendChild(li);
+            });
+        }
+
+        function setHomeView(view) {
+            homeView = view;
+            var showStarred = view === "starred";
+            if (homeTabAuthors) {
+                homeTabAuthors.classList.toggle("active", !showStarred);
+                homeTabAuthors.setAttribute("aria-selected", !showStarred ? "true" : "false");
+            }
+            if (homeTabStarred) {
+                homeTabStarred.classList.toggle("active", showStarred);
+                homeTabStarred.setAttribute("aria-selected", showStarred ? "true" : "false");
+            }
+            if (starredPanel) starredPanel.hidden = !showStarred;
+            grid.hidden = showStarred;
+            if (searchInput && searchInput.parentElement) searchInput.parentElement.hidden = showStarred;
+            if (sectionTitle) sectionTitle.textContent = showStarred ? "★ Starred Priority Titles" : "Authors & Collections (" + AUTHORS.length + ")";
+            if (showStarred) renderStarredPanel();
+        }
 
         function renderHome(filterText) {
             var q = (filterText || "").trim().toLowerCase();
@@ -121,6 +283,7 @@
                 var pct = totalBooks > 0 ? Math.round((totalDone / totalBooks) * 100) : 0;
                 progressFill.style.width = pct + "%";
             }
+            if (homeStarredCount) homeStarredCount.textContent = String(allStarredEntries().length);
 
             grid.innerHTML = "";
             var shown = 0;
@@ -156,6 +319,7 @@
                 empty.textContent = 'No authors match "' + filterText + '".';
                 grid.appendChild(empty);
             }
+            if (homeView === "starred") renderStarredPanel();
         }
 
         renderHome("");
@@ -164,6 +328,9 @@
                 renderHome(searchInput.value);
             });
         }
+        if (homeTabAuthors) homeTabAuthors.addEventListener("click", function () { setHomeView("authors"); });
+        if (homeTabStarred) homeTabStarred.addEventListener("click", function () { setHomeView("starred"); });
+        setHomeView("authors");
     }
 
     // ===== Author Page =====
@@ -175,12 +342,15 @@
         if (!author) return;
 
         var state = loadState();
-        var activeTab = "checklist"; // "checklist" | "complete"
+        var stars = loadStars();
+        var activeTab = "checklist"; // "checklist" | "starred" | "complete"
         var selectedIds = new Set();
 
         var tabChecklist = document.getElementById("tabChecklist");
+        var tabStarred = document.getElementById("tabStarred");
         var tabComplete = document.getElementById("tabComplete");
         var countChecklist = document.getElementById("countChecklist");
+        var countStarred = document.getElementById("countStarred");
         var countComplete = document.getElementById("countComplete");
         var heroProgress = document.getElementById("authorProgressPill");
         var bulkBar = document.getElementById("bulkBar");
@@ -208,36 +378,55 @@
             var doneSet = getCompletedSet(slug, state);
             doneSet.delete(bookId);
             state.completed[slug] = Array.from(doneSet);
+            stars.delete(bookId);
+            saveStars(stars);
             selectedIds.delete(bookId);
             saveState(state);
             render();
         }
 
+        // Where a move sends a book from the current tab
+        function moveTargetFor(bookId, doneSet) {
+            if (activeTab === "checklist") return true;   // -> Complete
+            if (activeTab === "complete") return false;   // -> Checklist
+            return !doneSet.has(bookId);                  // Starred: flip
+        }
+
+        function moveLabelFor(bookId, doneSet, bulk) {
+            var toComplete = moveTargetFor(bookId, doneSet);
+            if (bulk) return toComplete ? "Move Checked to Complete" : "Move Checked to Checklist";
+            return toComplete ? "Move to Complete →" : "← Move to Checklist";
+        }
+
         function render() {
+            stars = loadStars();
             var allBooks = getBooksForAuthor(author, state);
             var doneSet = getCompletedSet(slug, state);
 
             var checklistBooks = [];
             var completeBooks = [];
+            var starredBooks = [];
             allBooks.forEach(function (b) {
                 if (doneSet.has(b.id)) completeBooks.push(b);
                 else checklistBooks.push(b);
+                if (stars.has(b.id)) starredBooks.push(b);
             });
 
             if (countChecklist) countChecklist.textContent = String(checklistBooks.length);
             if (countComplete) countComplete.textContent = String(completeBooks.length);
+            if (countStarred) countStarred.textContent = String(starredBooks.length);
             if (heroProgress) {
                 heroProgress.textContent = completeBooks.length + " of " + allBooks.length + " Complete";
             }
 
-            if (tabChecklist && tabComplete) {
-                tabChecklist.classList.toggle("active", activeTab === "checklist");
-                tabComplete.classList.toggle("active", activeTab === "complete");
-                tabChecklist.setAttribute("aria-selected", activeTab === "checklist" ? "true" : "false");
-                tabComplete.setAttribute("aria-selected", activeTab === "complete" ? "true" : "false");
-            }
+            [[tabChecklist, "checklist"], [tabStarred, "starred"], [tabComplete, "complete"]].forEach(function (pair) {
+                if (!pair[0]) return;
+                var on = activeTab === pair[1];
+                pair[0].classList.toggle("active", on);
+                pair[0].setAttribute("aria-selected", on ? "true" : "false");
+            });
 
-            var currentBooks = activeTab === "checklist" ? checklistBooks : completeBooks;
+            var currentBooks = activeTab === "checklist" ? checklistBooks : (activeTab === "complete" ? completeBooks : starredBooks);
             var currentIdSet = new Set(currentBooks.map(function (b) { return b.id; }));
             // Prune selections not in active tab
             Array.from(selectedIds).forEach(function (id) {
@@ -253,9 +442,16 @@
                         bulkInfo.textContent = selCount + (selCount === 1 ? " title checked" : " titles checked");
                     }
                     if (bulkMoveBtn) {
-                        bulkMoveBtn.textContent = activeTab === "checklist"
-                            ? "Move Checked to Complete (" + selCount + ")"
-                            : "Move Checked to Checklist (" + selCount + ")";
+                        var label;
+                        if (activeTab === "starred") {
+                            var sel = Array.from(selectedIds);
+                            var anyOpen = sel.some(function (id) { return !doneSet.has(id); });
+                            var anyDone = sel.some(function (id) { return doneSet.has(id); });
+                            label = anyOpen && anyDone ? "Move Checked to the Other List" : (anyOpen ? "Move Checked to Complete" : "Move Checked to Checklist");
+                        } else {
+                            label = activeTab === "checklist" ? "Move Checked to Complete" : "Move Checked to Checklist";
+                        }
+                        bulkMoveBtn.textContent = label + " (" + selCount + ")";
                     }
                 }
             }
@@ -268,7 +464,9 @@
                 empty.className = "empty-state";
                 empty.textContent = activeTab === "checklist"
                     ? "All titles here are complete! Switch to the Complete tab to review them, or add a new title below."
-                    : "No completed titles yet. Check off books in the Checklist tab and tap Move to Complete.";
+                    : (activeTab === "complete"
+                        ? "No completed titles yet. Check off books in the Checklist tab and tap Move to Complete."
+                        : "No starred titles yet. Tap the ☆ next to any book to prioritize it here.");
                 bookListEl.appendChild(empty);
                 return;
             }
@@ -276,9 +474,11 @@
             currentBooks.forEach(function (book) {
                 var isChecked = selectedIds.has(book.id);
                 var isCustom = book.id.indexOf("custom-") === 0;
+                var isDone = doneSet.has(book.id);
 
                 var li = document.createElement("li");
                 li.className = "book-row" + (isChecked ? " checked" : "");
+                li.setAttribute("data-book-id", book.id);
 
                 var toggleBtn = document.createElement("button");
                 toggleBtn.type = "button";
@@ -296,22 +496,30 @@
 
                 var mainDiv = document.createElement("div");
                 mainDiv.className = "book-main";
-                mainDiv.addEventListener("click", handleToggle);
 
                 var titleEl = document.createElement("div");
                 titleEl.className = "book-title";
-                titleEl.textContent = book.title;
+                titleEl.appendChild(makeTitleLink(book, author));
                 mainDiv.appendChild(titleEl);
 
-                if (book.meta) {
+                if (book.meta || (activeTab === "starred" && isDone)) {
                     var metaEl = document.createElement("span");
                     metaEl.className = "book-meta";
-                    metaEl.textContent = book.meta;
+                    if (book.meta) metaEl.appendChild(document.createTextNode(book.meta));
+                    if (activeTab === "starred" && isDone) {
+                        var badge = document.createElement("span");
+                        badge.className = "status-badge complete";
+                        badge.textContent = "✓ Complete";
+                        metaEl.appendChild(badge);
+                    }
                     mainDiv.appendChild(metaEl);
                 }
 
+                var starBtn = makeStarButton(book, stars, render);
+
                 li.appendChild(toggleBtn);
                 li.appendChild(mainDiv);
+                li.appendChild(starBtn);
 
                 if (isChecked || isCustom) {
                     var actions = document.createElement("div");
@@ -321,10 +529,10 @@
                         var moveBtn = document.createElement("button");
                         moveBtn.type = "button";
                         moveBtn.className = "row-move-btn";
-                        moveBtn.textContent = activeTab === "checklist" ? "Move to Complete →" : "← Move to Checklist";
+                        moveBtn.textContent = moveLabelFor(book.id, doneSet, false);
                         moveBtn.addEventListener("click", function (ev) {
                             ev.stopPropagation();
-                            moveIds([book.id], activeTab === "checklist");
+                            moveIds([book.id], moveTargetFor(book.id, doneSet));
                         });
                         actions.appendChild(moveBtn);
                     }
@@ -350,23 +558,34 @@
             });
         }
 
-        if (tabChecklist) {
-            tabChecklist.addEventListener("click", function () {
-                activeTab = "checklist";
+        function bindTab(btn, name) {
+            if (!btn) return;
+            btn.addEventListener("click", function () {
+                activeTab = name;
                 selectedIds.clear();
                 render();
             });
         }
-        if (tabComplete) {
-            tabComplete.addEventListener("click", function () {
-                activeTab = "complete";
-                selectedIds.clear();
-                render();
-            });
-        }
+        bindTab(tabChecklist, "checklist");
+        bindTab(tabStarred, "starred");
+        bindTab(tabComplete, "complete");
+
         if (bulkMoveBtn) {
             bulkMoveBtn.addEventListener("click", function () {
-                moveIds(Array.from(selectedIds), activeTab === "checklist");
+                var doneSet = getCompletedSet(slug, state);
+                var ids = Array.from(selectedIds);
+                if (activeTab === "starred") {
+                    var toComplete = ids.filter(function (id) { return !doneSet.has(id); });
+                    var toChecklist = ids.filter(function (id) { return doneSet.has(id); });
+                    toComplete.forEach(function (id) { doneSet.add(id); });
+                    toChecklist.forEach(function (id) { doneSet.delete(id); });
+                    state.completed[slug] = Array.from(doneSet);
+                    selectedIds.clear();
+                    saveState(state);
+                    render();
+                } else {
+                    moveIds(ids, activeTab === "checklist");
+                }
             });
         }
         if (bulkClearBtn) {

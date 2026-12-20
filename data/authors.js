@@ -166,29 +166,64 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     "subtitle": "Ancient Greek philosopher and polymath — major works of the Corpus Aristotelicum (384–322 BC).",
     "books": [
       {
+        "id": "aristotle-passage-intellect",
+        "title": "Active Intellect (Passages)",
+        "meta": "De Anima III.5"
+      },
+      {
         "id": "aristotle-1",
         "title": "Categories",
         "meta": "Organon"
+      },
+      {
+        "id": "aristotle-passage-catharsis",
+        "title": "Catharsis & Tragic Flaw (Passages)",
+        "meta": "Poetics"
       },
       {
         "id": "aristotle-22",
         "title": "Constitution of the Athenians"
       },
       {
+        "id": "aristotle-passage-eudaimonia",
+        "title": "Eudaimonia & the Function Argument (Passages)",
+        "meta": "Nicomachean Ethics I"
+      },
+      {
         "id": "aristotle-19",
         "title": "Eudemian Ethics"
+      },
+      {
+        "id": "aristotle-passage-causes",
+        "title": "Four Causes (Passages)",
+        "meta": "Physics II.3 & Metaphysics V.2"
       },
       {
         "id": "aristotle-16",
         "title": "Generation of Animals"
       },
       {
+        "id": "aristotle-passage-mean",
+        "title": "Golden Mean (Passages)",
+        "meta": "Nicomachean Ethics II"
+      },
+      {
         "id": "aristotle-13",
         "title": "History of Animals"
       },
       {
+        "id": "aristotle-passage-hylo",
+        "title": "Hylomorphism: Form and Matter (Passages)",
+        "meta": "Metaphysics VII–VIII"
+      },
+      {
         "id": "aristotle-20",
         "title": "Magna Moralia"
+      },
+      {
+        "id": "aristotle-passage-political",
+        "title": "Man as a Political Animal (Passages)",
+        "meta": "Politics I.2"
       },
       {
         "id": "aristotle-17",
@@ -249,6 +284,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "meta": "Organon"
       },
       {
+        "id": "aristotle-passage-potential",
+        "title": "Potentiality and Actuality (Passages)",
+        "meta": "Metaphysics IX"
+      },
+      {
         "id": "aristotle-3",
         "title": "Prior Analytics",
         "meta": "Organon"
@@ -266,6 +306,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "aristotle-5",
         "title": "Topics",
         "meta": "Organon"
+      },
+      {
+        "id": "aristotle-passage-mover",
+        "title": "Unmoved Mover (Passages)",
+        "meta": "Metaphysics XII"
       }
     ]
   },
@@ -1723,8 +1768,28 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Alcibiades I"
       },
       {
+        "id": "plato-passage-cave",
+        "title": "Allegory of the Cave (Passages)",
+        "meta": "Republic, Book VII"
+      },
+      {
+        "id": "plato-passage-line",
+        "title": "Analogy of the Divided Line (Passages)",
+        "meta": "Republic, Book VI"
+      },
+      {
+        "id": "plato-passage-sun",
+        "title": "Analogy of the Sun (Passages)",
+        "meta": "Republic, Book VI"
+      },
+      {
         "id": "plato-2",
         "title": "Apology"
+      },
+      {
+        "id": "plato-passage-chariot",
+        "title": "Chariot Allegory (Passages)",
+        "meta": "Phaedrus"
       },
       {
         "id": "plato-14",
@@ -1771,6 +1836,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Laches"
       },
       {
+        "id": "plato-passage-ladder",
+        "title": "Ladder of Love (Passages)",
+        "meta": "Symposium"
+      },
+      {
         "id": "plato-28",
         "title": "Laws"
       },
@@ -1789,6 +1859,21 @@ window.JACOBS_CHECKLIST_AUTHORS = [
       {
         "id": "plato-20",
         "title": "Meno"
+      },
+      {
+        "id": "plato-passage-atlantis",
+        "title": "Myth of Atlantis (Passages)",
+        "meta": "Timaeus & Critias"
+      },
+      {
+        "id": "plato-passage-er",
+        "title": "Myth of Er (Passages)",
+        "meta": "Republic, Book X"
+      },
+      {
+        "id": "plato-passage-noble",
+        "title": "Noble Lie (Passages)",
+        "meta": "Republic, Book III"
       },
       {
         "id": "plato-9",
@@ -1813,6 +1898,16 @@ window.JACOBS_CHECKLIST_AUTHORS = [
       {
         "id": "plato-25",
         "title": "Republic"
+      },
+      {
+        "id": "plato-passage-gyges",
+        "title": "Ring of Gyges (Passages)",
+        "meta": "Republic, Book II"
+      },
+      {
+        "id": "plato-passage-ship",
+        "title": "Ship of State (Passages)",
+        "meta": "Republic, Book VI"
       },
       {
         "id": "plato-7",
@@ -1914,6 +2009,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "meta": "1626"
       },
       {
+        "id": "robert-fludd-summum-bonum",
+        "title": "Summum Bonum",
+        "meta": "1629"
+      },
+      {
         "id": "robert-fludd-2",
         "title": "Tractatus Apologeticus Integritatem Societatis de Rosea Cruce Defendens",
         "meta": "1617"
@@ -1956,9 +2056,34 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "meta": "Primary source"
       },
       {
+        "id": "socrates-passage-daimonion",
+        "title": "Daimonion / Inner Voice (Passages)",
+        "meta": "Plato's Apology & Phaedrus"
+      },
+      {
+        "id": "socrates-passage-death",
+        "title": "Death & the Immortality of the Soul (Passages)",
+        "meta": "Plato's Phaedo"
+      },
+      {
         "id": "socrates-4",
         "title": "Euthyphro (by Plato)",
         "meta": "Primary source"
+      },
+      {
+        "id": "socrates-passage-euthyphro",
+        "title": "Euthyphro Dilemma (Passages)",
+        "meta": "Plato's Euthyphro"
+      },
+      {
+        "id": "socrates-passage-gadfly",
+        "title": "Gadfly of Athens (Passages)",
+        "meta": "Plato's Apology"
+      },
+      {
+        "id": "socrates-passage-know",
+        "title": "I Know That I Know Nothing (Passages)",
+        "meta": "Plato's Apology"
       },
       {
         "id": "socrates-8",
@@ -1986,6 +2111,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "meta": "Primary source"
       },
       {
+        "id": "socrates-passage-elenchus",
+        "title": "Socratic Method / Elenchus (Passages)",
+        "meta": "Plato's early dialogues"
+      },
+      {
         "id": "socrates-6",
         "title": "Symposium (by Plato)",
         "meta": "Primary source"
@@ -1999,6 +2129,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "socrates-12",
         "title": "The Clouds (by Aristophanes)",
         "meta": "Contemporary portrait"
+      },
+      {
+        "id": "socrates-passage-unexamined",
+        "title": "The Unexamined Life Is Not Worth Living (Passages)",
+        "meta": "Plato's Apology"
       }
     ]
   },
