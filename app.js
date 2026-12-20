@@ -128,6 +128,338 @@
         return btn;
     }
 
+
+    // ===== Keywords (tags) =====
+    var KEYWORDS_KEY = "jacobsChecklistKeywords";
+    var TAGS_KEY = "jacobsChecklistBookTags";
+    var SELECTED_KW_KEY = "jacobsChecklistSelectedKeyword";
+    var STARTER_KEYWORD = "Miracles";
+    var STARTER_MIRACLE_IDS = [
+        "johannes-reuchlin-2", "books-of-moses-4", "books-of-moses-5", "books-of-moses-3",
+        "kabbalah-5", "kabbalah-1", "iamblichus-3", "heinrich-cornelius-agrippa-4",
+        "books-of-solomon-7", "paracelsus-15", "manly-p-hall-18", "helena-blavatsky-1"
+    ];
+
+    function kwKey(s) { return String(s || "").trim().toLowerCase(); }
+    function cleanKeyword(s) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, 40); }
+    function sortKeywords(list) { return list.slice().sort(compareAlpha); }
+
+    function dedupeKeywords(list) {
+        var seen = {};
+        var out = [];
+        (Array.isArray(list) ? list : []).forEach(function (k) {
+            if (typeof k !== "string") return;
+            var c = cleanKeyword(k);
+            if (!c || seen[kwKey(c)]) return;
+            seen[kwKey(c)] = 1;
+            out.push(c);
+        });
+        return sortKeywords(out);
+    }
+
+    function saveKeywords(list) {
+        try { localStorage.setItem(KEYWORDS_KEY, JSON.stringify(dedupeKeywords(list))); } catch (e) {}
+    }
+
+    function saveTags(tags) {
+        try { localStorage.setItem(TAGS_KEY, JSON.stringify(tags)); } catch (e) {}
+    }
+
+    function loadTags() {
+        try {
+            var raw = localStorage.getItem(TAGS_KEY);
+            var obj = raw ? JSON.parse(raw) : {};
+            if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
+            var out = {};
+            Object.keys(obj).forEach(function (id) {
+                if (Array.isArray(obj[id])) out[id] = dedupeKeywords(obj[id]);
+            });
+            return out;
+        } catch (e) {
+            return {};
+        }
+    }
+
+    // Seed "Miracles" only on the very first visit (key never written). If Jacob
+    // deletes it later, the key exists, so it never comes back.
+    function seedKeywordsIfFirstVisit() {
+        var raw = null;
+        try { raw = localStorage.getItem(KEYWORDS_KEY); } catch (e) { return; }
+        if (raw !== null) return;
+        saveKeywords([STARTER_KEYWORD]);
+        var tags = loadTags();
+        STARTER_MIRACLE_IDS.forEach(function (id) {
+            var list = Array.isArray(tags[id]) ? tags[id] : [];
+            if (!list.some(function (k) { return kwKey(k) === kwKey(STARTER_KEYWORD); })) list.push(STARTER_KEYWORD);
+            tags[id] = dedupeKeywords(list);
+        });
+        saveTags(tags);
+    }
+
+    function loadKeywords() {
+        try {
+            var raw = localStorage.getItem(KEYWORDS_KEY);
+            return dedupeKeywords(raw ? JSON.parse(raw) : []);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function findKeyword(list, name) {
+        var k = kwKey(name);
+        for (var i = 0; i < list.length; i++) if (kwKey(list[i]) === k) return list[i];
+        return null;
+    }
+
+    // Returns the stored keyword (existing casing) — creates it if new.
+    function ensureKeyword(name) {
+        var c = cleanKeyword(name);
+        if (!c) return null;
+        var list = loadKeywords();
+        var existing = findKeyword(list, c);
+        if (existing) return existing;
+        list.push(c);
+        saveKeywords(list);
+        return c;
+    }
+
+    function tagsForBook(bookId, tags) {
+        tags = tags || loadTags();
+        var keywords = loadKeywords();
+        var list = Array.isArray(tags[bookId]) ? tags[bookId] : [];
+        // Only show tags whose keyword still exists, using the keyword's stored casing
+        var out = [];
+        list.forEach(function (k) {
+            var real = findKeyword(keywords, k);
+            if (real && !out.some(function (x) { return kwKey(x) === kwKey(real); })) out.push(real);
+        });
+        return sortKeywords(out);
+    }
+
+    function bookHasKeyword(bookId, keyword, tags) {
+        var k = kwKey(keyword);
+        return tagsForBook(bookId, tags).some(function (t) { return kwKey(t) === k; });
+    }
+
+    function setBookKeyword(bookId, keyword, on) {
+        var real = on ? ensureKeyword(keyword) : (findKeyword(loadKeywords(), keyword) || cleanKeyword(keyword));
+        if (!real) return;
+        var tags = loadTags();
+        var list = (Array.isArray(tags[bookId]) ? tags[bookId] : []).filter(function (k) { return kwKey(k) !== kwKey(real); });
+        if (on) list.push(real);
+        if (list.length) tags[bookId] = dedupeKeywords(list);
+        else delete tags[bookId];
+        saveTags(tags);
+    }
+
+    function deleteKeyword(keyword) {
+        var k = kwKey(keyword);
+        saveKeywords(loadKeywords().filter(function (x) { return kwKey(x) !== k; }));
+        var tags = loadTags();
+        Object.keys(tags).forEach(function (id) {
+            var list = tags[id].filter(function (x) { return kwKey(x) !== k; });
+            if (list.length) tags[id] = list; else delete tags[id];
+        });
+        saveTags(tags);
+    }
+
+    function keywordBookCount(keyword, entries) {
+        var tags = loadTags();
+        return entries.filter(function (en) { return bookHasKeyword(en.book.id, keyword, tags); }).length;
+    }
+
+    function getSelectedKeyword() {
+        var list = loadKeywords();
+        var saved = null;
+        try { saved = localStorage.getItem(SELECTED_KW_KEY); } catch (e) {}
+        var found = saved ? findKeyword(list, saved) : null;
+        if (found) return found;
+        var miracles = findKeyword(list, STARTER_KEYWORD);
+        return miracles || list[0] || null;
+    }
+
+    function setSelectedKeyword(keyword) {
+        try {
+            if (keyword) localStorage.setItem(SELECTED_KW_KEY, keyword);
+            else localStorage.removeItem(SELECTED_KW_KEY);
+        } catch (e) {}
+    }
+
+    // Every book (curated + custom) across all authors
+    function allLibraryEntries(state) {
+        state = state || loadState();
+        var out = [];
+        AUTHORS.forEach(function (a) {
+            var doneSet = getCompletedSet(a.slug, state);
+            getBooksForAuthor(a, state).forEach(function (b) {
+                out.push({ book: b, author: a, complete: doneSet.has(b.id) });
+            });
+        });
+        out.sort(function (x, y) {
+            return compareAlpha(x.book.title, y.book.title) || compareAlpha(x.author.name, y.author.name);
+        });
+        return out;
+    }
+
+    // Pages register a refresh callback so tag changes re-render the lists.
+    var refreshCurrentPage = function () {};
+
+    // Keyword chips + "+ Tag" button, placed inside .book-main (never under the checkmark)
+    function makeKeywordStrip(book, author, opts) {
+        opts = opts || {};
+        var strip = document.createElement("div");
+        strip.className = "book-keywords";
+        tagsForBook(book.id).forEach(function (k) {
+            var chip = document.createElement("span");
+            chip.className = "kw-chip";
+            chip.textContent = "# " + k;
+            strip.appendChild(chip);
+        });
+        var tagBtn = document.createElement("button");
+        tagBtn.type = "button";
+        tagBtn.className = "tag-open-btn";
+        tagBtn.textContent = "+ Tag";
+        tagBtn.setAttribute("aria-label", "Edit keywords for " + book.title);
+        tagBtn.setAttribute("aria-haspopup", "dialog");
+        tagBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            openTagModal(book, author);
+        });
+        strip.appendChild(tagBtn);
+        if (opts.removeKeyword) {
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "kw-remove-btn";
+            rm.textContent = "× Remove #" + opts.removeKeyword;
+            rm.setAttribute("aria-label", "Remove keyword " + opts.removeKeyword + " from " + book.title);
+            rm.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                setBookKeyword(book.id, opts.removeKeyword, false);
+                refreshCurrentPage();
+            });
+            strip.appendChild(rm);
+        }
+        return strip;
+    }
+
+    // ===== Tag Picker bottom sheet =====
+    var tagModal = null;
+    var tagModalBook = null;
+    var tagModalAuthor = null;
+    var tagModalReturnFocus = null;
+
+    function buildTagModal() {
+        if (tagModal) return tagModal;
+        var backdrop = document.createElement("div");
+        backdrop.className = "tag-modal-backdrop";
+        backdrop.id = "tagModal";
+        backdrop.hidden = true;
+        backdrop.innerHTML =
+            '<div class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle">' +
+              '<div class="tag-modal-handle" aria-hidden="true"></div>' +
+              '<p class="tag-modal-kicker">Keywords for</p>' +
+              '<h2 id="tagModalTitle" class="tag-modal-title"></h2>' +
+              '<p id="tagModalAuthor" class="tag-modal-author"></p>' +
+              '<div id="tagModalPills" class="tag-modal-pills" role="group" aria-label="Keywords"></div>' +
+              '<form id="tagModalCreateForm" class="kw-create-form">' +
+                '<input id="tagModalNewInput" class="search-input" type="text" maxlength="40" placeholder="Create new keyword &amp; tag (e.g. Alchemy)" aria-label="Create new keyword and tag this book" autocomplete="off">' +
+                '<button class="kw-add-btn" type="submit">+ Add</button>' +
+              '</form>' +
+              '<button id="tagModalDone" class="tag-modal-done" type="button">Done</button>' +
+            '</div>';
+        document.body.appendChild(backdrop);
+        tagModal = backdrop;
+        backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeTagModal(); });
+        backdrop.querySelector("#tagModalDone").addEventListener("click", closeTagModal);
+        backdrop.querySelector("#tagModalCreateForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var input = backdrop.querySelector("#tagModalNewInput");
+            var name = cleanKeyword(input.value);
+            if (!name || !tagModalBook) return;
+            var real = ensureKeyword(name);
+            setBookKeyword(tagModalBook.id, real, true);
+            input.value = "";
+            renderTagModalPills();
+            refreshCurrentPage();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && tagModal && !tagModal.hidden) closeTagModal();
+        });
+        return backdrop;
+    }
+
+    function renderTagModalPills() {
+        if (!tagModal || !tagModalBook) return;
+        var wrap = tagModal.querySelector("#tagModalPills");
+        wrap.innerHTML = "";
+        var keywords = loadKeywords();
+        if (keywords.length === 0) {
+            var empty = document.createElement("p");
+            empty.className = "kw-empty-note";
+            empty.textContent = "No keywords yet. Create one below to tag this title.";
+            wrap.appendChild(empty);
+            return;
+        }
+        var tags = loadTags();
+        keywords.forEach(function (k) {
+            var on = bookHasKeyword(tagModalBook.id, k, tags);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "kw-toggle-pill" + (on ? " on" : "");
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.textContent = (on ? "✓ " : "# ") + k;
+            btn.addEventListener("click", function () {
+                setBookKeyword(tagModalBook.id, k, !on);
+                renderTagModalPills();
+                refreshCurrentPage();
+            });
+            wrap.appendChild(btn);
+        });
+    }
+
+    function openTagModal(book, author) {
+        buildTagModal();
+        tagModalBook = book;
+        tagModalAuthor = author;
+        tagModalReturnFocus = document.activeElement;
+        tagModal.querySelector("#tagModalTitle").textContent = book.title;
+        tagModal.querySelector("#tagModalAuthor").textContent = author ? author.name : "";
+        tagModal.querySelector("#tagModalNewInput").value = "";
+        renderTagModalPills();
+        tagModal.hidden = false;
+        document.body.classList.add("modal-open");
+        tagModal.querySelector("#tagModalDone").focus();
+    }
+
+    function closeTagModal() {
+        if (!tagModal) return;
+        tagModal.hidden = true;
+        tagModalBook = null;
+        document.body.classList.remove("modal-open");
+        refreshCurrentPage();
+        if (tagModalReturnFocus && tagModalReturnFocus.focus && document.contains(tagModalReturnFocus)) {
+            try { tagModalReturnFocus.focus(); } catch (e) {}
+        }
+    }
+
+    // Keyword pill (selector) used on the home Keywords tab and author Keywords tab
+    function makeKeywordPill(keyword, count, selected, onSelect) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "kw-pill" + (selected ? " active" : "");
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        btn.setAttribute("data-keyword", keyword);
+        var name = document.createElement("span");
+        name.textContent = "# " + keyword;
+        var c = document.createElement("span");
+        c.className = "kw-pill-count";
+        c.textContent = String(count);
+        btn.appendChild(name);
+        btn.appendChild(c);
+        btn.addEventListener("click", function () { onSelect(keyword); });
+        return btn;
+    }
+
     // ===== Dark Mode =====
     function applyDarkMode(isDark) {
         document.documentElement.classList.toggle("dark-mode", isDark);
@@ -251,6 +583,7 @@
                 meta.appendChild(badge);
             }
             main.appendChild(meta);
+            main.appendChild(makeKeywordStrip(en.book, en.author, { removeKeyword: opts.removeKeyword }));
             li.appendChild(main);
 
             li.appendChild(makeStarButton(en.book, stars, opts.onStarChange));
@@ -314,11 +647,12 @@
             if (homeAuthorCount) homeAuthorCount.textContent = String(AUTHORS.length);
             if (homeStarredCount) homeStarredCount.textContent = String(allStarredEntries().length);
             if (homeCompleteCount) homeCompleteCount.textContent = String(allCompleteEntries().length);
+            if (homeKeywordCount) homeKeywordCount.textContent = String(loadKeywords().length);
         }
 
         function setHomeView(view) {
             homeView = view;
-            [[homeTabAuthors, "authors"], [homeTabStarred, "starred"], [homeTabComplete, "complete"]].forEach(function (pair) {
+            [[homeTabAuthors, "authors"], [homeTabStarred, "starred"], [homeTabComplete, "complete"], [homeTabKeywords, "keywords"]].forEach(function (pair) {
                 if (!pair[0]) return;
                 var on = view === pair[1];
                 pair[0].classList.toggle("active", on);
@@ -326,15 +660,194 @@
             });
             if (starredPanel) starredPanel.hidden = view !== "starred";
             if (completePanel) completePanel.hidden = view !== "complete";
+            if (keywordsPanel) keywordsPanel.hidden = view !== "keywords";
             grid.hidden = view !== "authors";
             if (searchInput && searchInput.parentElement) searchInput.parentElement.hidden = view !== "authors";
             if (sectionTitle) {
                 sectionTitle.textContent = view === "starred" ? "★ Starred Priority Titles"
-                    : (view === "complete" ? "✓ Completed Titles" : "Authors & Collections (" + AUTHORS.length + ")");
+                    : (view === "complete" ? "✓ Completed Titles"
+                    : (view === "keywords" ? "# Keywords" : "Authors & Collections (" + AUTHORS.length + ")"));
             }
             if (view === "starred") renderStarredPanel();
             if (view === "complete") renderCompletePanel();
+            if (view === "keywords") renderKeywordsPanel();
             updateHomeCounts();
+        }
+
+
+        // ----- Home: Keywords tab -----
+        var homeTabKeywords = document.getElementById("homeTabKeywords");
+        var homeKeywordCount = document.getElementById("homeKeywordCount");
+        var keywordsPanel = document.getElementById("homeKeywordsPanel");
+        var kwCreateForm = document.getElementById("kwCreateForm");
+        var kwNewInput = document.getElementById("kwNewInput");
+        var kwPills = document.getElementById("kwPills");
+        var kwSelectedHeader = document.getElementById("kwSelectedHeader");
+        var kwSelectedName = document.getElementById("kwSelectedName");
+        var kwDeleteBtn = document.getElementById("kwDeleteBtn");
+        var kwBookList = document.getElementById("kwBookList");
+        var kwTagger = document.getElementById("kwTagger");
+        var kwTaggerSummary = document.getElementById("kwTaggerSummary");
+        var kwTagSearch = document.getElementById("kwTagSearch");
+        var kwTagResults = document.getElementById("kwTagResults");
+
+        function renderKeywordsPanel() {
+            if (!keywordsPanel) return;
+            state = loadState();
+            stars = loadStars();
+            var keywords = loadKeywords();
+            var entries = allLibraryEntries(state);
+            var tags = loadTags();
+            if (homeKeywordCount) homeKeywordCount.textContent = String(keywords.length);
+
+            var selected = getSelectedKeyword();
+            if (selected) setSelectedKeyword(selected);
+
+            if (kwPills) {
+                kwPills.innerHTML = "";
+                if (keywords.length === 0) {
+                    var none = document.createElement("p");
+                    none.className = "kw-empty-note";
+                    none.textContent = "No keywords yet. Create one above, like Healing or Prophecy.";
+                    kwPills.appendChild(none);
+                }
+                keywords.forEach(function (k) {
+                    var count = entries.filter(function (en) { return bookHasKeyword(en.book.id, k, tags); }).length;
+                    kwPills.appendChild(makeKeywordPill(k, count, !!selected && kwKey(k) === kwKey(selected), function (kw) {
+                        setSelectedKeyword(kw);
+                        renderKeywordsPanel();
+                    }));
+                });
+            }
+
+            if (!kwBookList) return;
+            kwBookList.innerHTML = "";
+            if (!selected) {
+                if (kwSelectedHeader) kwSelectedHeader.hidden = true;
+                if (kwTagger) kwTagger.hidden = true;
+                var emptyAll = document.createElement("li");
+                emptyAll.className = "empty-state";
+                emptyAll.textContent = "Create a keyword above to start tagging titles.";
+                kwBookList.appendChild(emptyAll);
+                return;
+            }
+            if (kwSelectedHeader) kwSelectedHeader.hidden = false;
+            if (kwTagger) kwTagger.hidden = false;
+            var tagged = entries.filter(function (en) { return bookHasKeyword(en.book.id, selected, tags); });
+            if (kwSelectedName) kwSelectedName.textContent = "# " + selected + " · " + tagged.length + (tagged.length === 1 ? " title" : " titles");
+            if (kwDeleteBtn) kwDeleteBtn.setAttribute("aria-label", "Delete keyword " + selected);
+            if (kwTaggerSummary) kwTaggerSummary.textContent = "+ Tag Books to #" + selected;
+
+            if (tagged.length === 0) {
+                var empty = document.createElement("li");
+                empty.className = "empty-state";
+                empty.textContent = "No titles tagged #" + selected + " yet. Use “+ Tag Books to #" + selected + "” below, or tap + Tag on any book.";
+                kwBookList.appendChild(empty);
+            }
+            tagged.forEach(function (en) {
+                kwBookList.appendChild(buildEntryRow(en, {
+                    showCompleteBadge: true,
+                    removeKeyword: selected,
+                    onStarChange: function () { renderKeywordsPanel(); updateHomeCounts(); }
+                }));
+            });
+            renderKwTagResults();
+        }
+
+        function renderKwTagResults() {
+            if (!kwTagResults) return;
+            var selected = getSelectedKeyword();
+            kwTagResults.innerHTML = "";
+            if (!selected) return;
+            var q = kwTagSearch ? kwTagSearch.value.trim().toLowerCase() : "";
+            if (!q) {
+                var hint = document.createElement("li");
+                hint.className = "kw-search-hint";
+                hint.textContent = "Type a title or author to search all " + allLibraryEntries(state).length + " titles.";
+                kwTagResults.appendChild(hint);
+                return;
+            }
+            var tags = loadTags();
+            var matches = allLibraryEntries(state).filter(function (en) {
+                return en.book.title.toLowerCase().indexOf(q) !== -1 || en.author.name.toLowerCase().indexOf(q) !== -1;
+            });
+            if (matches.length === 0) {
+                var none = document.createElement("li");
+                none.className = "kw-search-hint";
+                none.textContent = "No titles match “" + (kwTagSearch ? kwTagSearch.value.trim() : "") + "”.";
+                kwTagResults.appendChild(none);
+                return;
+            }
+            matches.slice(0, 60).forEach(function (en) {
+                var on = bookHasKeyword(en.book.id, selected, tags);
+                var li = document.createElement("li");
+                li.className = "kw-result" + (on ? " on" : "");
+                li.setAttribute("data-book-id", en.book.id);
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "kw-result-btn";
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                btn.setAttribute("aria-label", (on ? "Remove #" + selected + " from " : "Tag #" + selected + " to ") + en.book.title);
+                var mark = document.createElement("span");
+                mark.className = "kw-result-mark";
+                mark.setAttribute("aria-hidden", "true");
+                mark.textContent = on ? "✓" : "+";
+                var text = document.createElement("span");
+                text.className = "kw-result-text";
+                var t = document.createElement("span");
+                t.className = "kw-result-title";
+                t.textContent = en.book.title;
+                var a = document.createElement("span");
+                a.className = "kw-result-author";
+                a.textContent = en.author.name;
+                text.appendChild(t);
+                text.appendChild(a);
+                btn.appendChild(mark);
+                btn.appendChild(text);
+                btn.addEventListener("click", function () {
+                    setBookKeyword(en.book.id, selected, !on);
+                    renderKeywordsPanel();
+                });
+                li.appendChild(btn);
+                kwTagResults.appendChild(li);
+            });
+            if (matches.length > 60) {
+                var more = document.createElement("li");
+                more.className = "kw-search-hint";
+                more.textContent = "Showing 60 of " + matches.length + " matches. Type more letters to narrow it down.";
+                kwTagResults.appendChild(more);
+            }
+        }
+
+        if (kwCreateForm) {
+            kwCreateForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var name = cleanKeyword(kwNewInput ? kwNewInput.value : "");
+                if (!name) return;
+                var real = ensureKeyword(name);
+                setSelectedKeyword(real);
+                if (kwNewInput) kwNewInput.value = "";
+                if (kwTagSearch) kwTagSearch.value = "";
+                renderKeywordsPanel();
+                if (kwTagger && !findKeyword([], real)) {
+                    // Auto-open the tagging picker when the selected keyword has no titles yet
+                    var tags = loadTags();
+                    var hasAny = allLibraryEntries(state).some(function (en) { return bookHasKeyword(en.book.id, real, tags); });
+                    if (!hasAny) kwTagger.open = true;
+                }
+            });
+        }
+        if (kwTagSearch) kwTagSearch.addEventListener("input", renderKwTagResults);
+        if (kwDeleteBtn) {
+            kwDeleteBtn.addEventListener("click", function () {
+                var selected = getSelectedKeyword();
+                if (!selected) return;
+                var ok = window.confirm("Delete the keyword #" + selected + "? It will be removed from every title tagged with it.");
+                if (!ok) return;
+                deleteKeyword(selected);
+                setSelectedKeyword(null);
+                renderKeywordsPanel();
+            });
         }
 
         function renderHome(filterText) {
@@ -396,6 +909,7 @@
             }
             if (homeView === "starred") renderStarredPanel();
             if (homeView === "complete") renderCompletePanel();
+            if (homeView === "keywords") renderKeywordsPanel();
         }
 
         renderHome("");
@@ -407,7 +921,17 @@
         if (homeTabAuthors) homeTabAuthors.addEventListener("click", function () { setHomeView("authors"); });
         if (homeTabStarred) homeTabStarred.addEventListener("click", function () { setHomeView("starred"); });
         if (homeTabComplete) homeTabComplete.addEventListener("click", function () { setHomeView("complete"); });
-        setHomeView("authors");
+        if (homeTabKeywords) homeTabKeywords.addEventListener("click", function () { setHomeView("keywords"); });
+        refreshCurrentPage = function () {
+            renderHome(searchInput ? searchInput.value : "");
+            if (homeView === "starred") renderStarredPanel();
+        };
+        var initialView = "authors";
+        try {
+            var h = (location.hash || "").replace("#", "");
+            if (h === "keywords" || h === "starred" || h === "complete") initialView = h;
+        } catch (e) {}
+        setHomeView(initialView);
     }
 
 
@@ -438,6 +962,23 @@
         var bookListEl = document.getElementById("bookList");
         var addBookForm = document.getElementById("addBookForm");
 
+        // ----- Author page: Keywords tab -----
+        var tabKeywords = document.getElementById("tabKeywords");
+        var countKeywords = document.getElementById("countKeywords");
+        var authorKwPanel = document.getElementById("authorKeywordsPanel");
+        var authorKwPills = document.getElementById("authorKwPills");
+        var authorKwSelected = null;
+
+        function authorKeywordUsage(allBooks) {
+            var tags = loadTags();
+            var usage = [];
+            loadKeywords().forEach(function (k) {
+                var n = allBooks.filter(function (b) { return bookHasKeyword(b.id, k, tags); }).length;
+                if (n > 0) usage.push({ keyword: k, count: n });
+            });
+            return usage;
+        }
+
         function moveIds(idsToMove, toComplete) {
             var doneSet = getCompletedSet(slug, state);
             idsToMove.forEach(function (id) {
@@ -458,6 +999,8 @@
             state.completed[slug] = Array.from(doneSet);
             stars.delete(bookId);
             saveStars(stars);
+            var tagMap = loadTags();
+            if (tagMap[bookId]) { delete tagMap[bookId]; saveTags(tagMap); }
             selectedIds.delete(bookId);
             saveState(state);
             render();
@@ -467,7 +1010,7 @@
         function moveTargetFor(bookId, doneSet) {
             if (activeTab === "checklist") return true;   // -> Complete
             if (activeTab === "complete") return false;   // -> Checklist
-            return !doneSet.has(bookId);                  // Starred: flip
+            return !doneSet.has(bookId);                  // Starred / Keywords: flip
         }
 
         function moveLabelFor(bookId, doneSet, bulk) {
@@ -490,6 +1033,31 @@
                 if (stars.has(b.id)) starredBooks.push(b);
             });
 
+            var kwUsage = authorKeywordUsage(allBooks);
+            if (countKeywords) countKeywords.textContent = String(kwUsage.length);
+            var kwBooks = [];
+            if (activeTab === "keywords") {
+                var names = kwUsage.map(function (u) { return u.keyword; });
+                if (!authorKwSelected || !findKeyword(names, authorKwSelected)) authorKwSelected = names[0] || null;
+                if (authorKwSelected) {
+                    var tagsNow = loadTags();
+                    kwBooks = allBooks.filter(function (b) { return bookHasKeyword(b.id, authorKwSelected, tagsNow); });
+                }
+                if (authorKwPanel) authorKwPanel.hidden = false;
+                if (authorKwPills) {
+                    authorKwPills.innerHTML = "";
+                    kwUsage.forEach(function (u) {
+                        authorKwPills.appendChild(makeKeywordPill(u.keyword, u.count, !!authorKwSelected && kwKey(u.keyword) === kwKey(authorKwSelected), function (kw) {
+                            authorKwSelected = kw;
+                            selectedIds.clear();
+                            render();
+                        }));
+                    });
+                }
+            } else if (authorKwPanel) {
+                authorKwPanel.hidden = true;
+            }
+
             if (countChecklist) countChecklist.textContent = String(checklistBooks.length);
             if (countComplete) countComplete.textContent = String(completeBooks.length);
             if (countStarred) countStarred.textContent = String(starredBooks.length);
@@ -497,14 +1065,14 @@
                 heroProgress.textContent = completeBooks.length + " of " + allBooks.length + " Complete";
             }
 
-            [[tabChecklist, "checklist"], [tabStarred, "starred"], [tabComplete, "complete"]].forEach(function (pair) {
+            [[tabChecklist, "checklist"], [tabStarred, "starred"], [tabKeywords, "keywords"], [tabComplete, "complete"]].forEach(function (pair) {
                 if (!pair[0]) return;
                 var on = activeTab === pair[1];
                 pair[0].classList.toggle("active", on);
                 pair[0].setAttribute("aria-selected", on ? "true" : "false");
             });
 
-            var currentBooks = activeTab === "checklist" ? checklistBooks : (activeTab === "complete" ? completeBooks : starredBooks);
+            var currentBooks = activeTab === "checklist" ? checklistBooks : (activeTab === "complete" ? completeBooks : (activeTab === "keywords" ? kwBooks : starredBooks));
             var currentIdSet = new Set(currentBooks.map(function (b) { return b.id; }));
             // Prune selections not in active tab
             Array.from(selectedIds).forEach(function (id) {
@@ -521,7 +1089,7 @@
                     }
                     if (bulkMoveBtn) {
                         var label;
-                        if (activeTab === "starred") {
+                        if (activeTab === "starred" || activeTab === "keywords") {
                             var sel = Array.from(selectedIds);
                             var anyOpen = sel.some(function (id) { return !doneSet.has(id); });
                             var anyDone = sel.some(function (id) { return doneSet.has(id); });
@@ -544,7 +1112,11 @@
                     ? "All titles here are complete! Switch to the Complete tab to review them, or add a new title below."
                     : (activeTab === "complete"
                         ? "No completed titles yet. Check off books in the Checklist tab and tap Move to Complete."
-                        : "No starred titles yet. Tap the ☆ next to any book to prioritize it here.");
+: (activeTab === "keywords"
+                        ? (kwUsage.length === 0
+                            ? "No keywords on this page yet. Tap + Tag under any book title to add keywords like Miracles."
+                            : "No titles tagged with this keyword yet.")
+                        : "No starred titles yet. Tap the ☆ next to any book to prioritize it here."));
                 bookListEl.appendChild(empty);
                 return;
             }
@@ -580,11 +1152,11 @@
                 titleEl.appendChild(makeTitleLink(book, author));
                 mainDiv.appendChild(titleEl);
 
-                if (book.meta || (activeTab === "starred" && isDone)) {
+                if (book.meta || ((activeTab === "starred" || activeTab === "keywords") && isDone)) {
                     var metaEl = document.createElement("span");
                     metaEl.className = "book-meta";
                     if (book.meta) metaEl.appendChild(document.createTextNode(book.meta));
-                    if (activeTab === "starred" && isDone) {
+                    if ((activeTab === "starred" || activeTab === "keywords") && isDone) {
                         var badge = document.createElement("span");
                         badge.className = "status-badge complete";
                         badge.textContent = "✓ Complete";
@@ -592,6 +1164,7 @@
                     }
                     mainDiv.appendChild(metaEl);
                 }
+                mainDiv.appendChild(makeKeywordStrip(book, author));
 
                 var starBtn = makeStarButton(book, stars, render);
 
@@ -647,12 +1220,18 @@
         bindTab(tabChecklist, "checklist");
         bindTab(tabStarred, "starred");
         bindTab(tabComplete, "complete");
+        bindTab(tabKeywords, "keywords");
+        refreshCurrentPage = render;
+        if (location.hash === "#keywords" && tabKeywords) {
+            activeTab = "keywords";
+            render();
+        }
 
         if (bulkMoveBtn) {
             bulkMoveBtn.addEventListener("click", function () {
                 var doneSet = getCompletedSet(slug, state);
                 var ids = Array.from(selectedIds);
-                if (activeTab === "starred") {
+                if (activeTab === "starred" || activeTab === "keywords") {
                     var toComplete = ids.filter(function (id) { return !doneSet.has(id); });
                     var toChecklist = ids.filter(function (id) { return doneSet.has(id); });
                     toComplete.forEach(function (id) { doneSet.add(id); });
@@ -698,6 +1277,7 @@
         render();
     }
 
+    seedKeywordsIfFirstVisit();
     initDarkMode();
     initDropdown();
     initHomePage();

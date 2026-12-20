@@ -42,12 +42,15 @@
     </header>
 
     <main class="container">
-        <div class="tabs-bar" role="tablist" aria-label="Book status tabs">
+        <div class="tabs-bar author-tabs" role="tablist" aria-label="Book status tabs">
             <button id="tabChecklist" class="tab-btn active" type="button" role="tab" aria-selected="true">
                 Checklist <span id="countChecklist" class="tab-count">29</span>
             </button>
             <button id="tabStarred" class="tab-btn tab-starred" type="button" role="tab" aria-selected="false">
                 ★ Starred <span id="countStarred" class="tab-count">0</span>
+            </button>
+            <button id="tabKeywords" class="tab-btn" type="button" role="tab" aria-selected="false">
+                # Keywords <span id="countKeywords" class="tab-count">0</span>
             </button>
             <button id="tabComplete" class="tab-btn" type="button" role="tab" aria-selected="false">
                 Complete <span id="countComplete" class="tab-count">0</span>
@@ -60,6 +63,10 @@
                 <button id="bulkMoveBtn" class="move-primary-btn" type="button">Move Checked to Complete</button>
                 <button id="bulkClearBtn" class="clear-sel-btn" type="button">Clear</button>
             </div>
+        </div>
+
+        <div id="authorKeywordsPanel" class="author-kw-panel" hidden>
+            <div id="authorKwPills" class="kw-pills" role="group" aria-label="Keywords on this page"></div>
         </div>
 
         <ul id="bookList" class="book-list" aria-live="polite"></ul>

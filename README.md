@@ -9,3 +9,4 @@ Personal orange-themed GitHub Pages checklist app for building **Jacob’s Libra
 - Authors and book lists (including custom additions) are sorted alphabetically A–Z
 - ★ Star priority feature with a Starred tab on every author page and a library-wide Starred view on the home page
 - Every book title links to Wikipedia (verified article, or a Wikipedia search when no article exists)
+- # Keywords: create keywords, tag any title with one or more keywords (+ Tag button opens the tag picker), and browse tagged titles in the Keywords tab on the home page and on each author page
