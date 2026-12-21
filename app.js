@@ -371,6 +371,57 @@
     // Pages register a refresh callback so tag changes re-render the lists.
     var refreshCurrentPage = function () {};
 
+    // ===== Copy book title to clipboard =====
+    function fallbackCopyText(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        var ok = false;
+        try {
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, 99999);
+            ok = document.execCommand("copy");
+        } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopyText(text); });
+        }
+        return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function makeCopyButton(book) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-title-btn";
+        btn.textContent = "\uD83D\uDCCB Copy";
+        btn.setAttribute("aria-label", "Copy title " + book.title);
+        btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            copyText(String(book.title)).then(function (ok) {
+                btn.textContent = ok ? "\u2713 Copied" : "Copy failed";
+                btn.classList.toggle("copied", ok);
+                btn.classList.toggle("copy-failed", !ok);
+                clearTimeout(btn.__copyTimer);
+                btn.__copyTimer = setTimeout(function () {
+                    btn.textContent = "\uD83D\uDCCB Copy";
+                    btn.classList.remove("copied", "copy-failed");
+                }, 1500);
+            });
+        });
+        return btn;
+    }
+
     // Keyword chips + "+ Tag" button, placed inside .book-main (never under the checkmark)
     function makeKeywordStrip(book, author, opts) {
         opts = opts || {};
@@ -405,6 +456,7 @@
             openTagModal(book, author, { focusLink: true });
         });
         strip.appendChild(linkBtn);
+        strip.appendChild(makeCopyButton(book));
         if (opts.removeKeyword) {
             var rm = document.createElement("button");
             rm.type = "button";
