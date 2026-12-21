@@ -1151,3 +1151,144 @@ body.modal-open { overflow: hidden; }
     .tag-modal-backdrop { align-items: center; padding: 20px; }
     .tag-modal { border-radius: 20px; }
 }
+
+/* ===== Home Category Filter & Author Category Pills ===== */
+.filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+@media (min-width: 640px) {
+    .filter-controls {
+        flex-direction: row;
+        align-items: center;
+    }
+    .category-select { flex: 0 0 260px; }
+    .filter-controls .search-input { flex: 1 1 auto; }
+}
+.category-select {
+    width: 100%;
+    padding: 12px 36px 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 48px;
+    transition: border-color .2s, box-shadow .2s;
+}
+.category-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(212, 84, 21, .16);
+}
+.author-btn-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+.author-btn-name {
+    line-height: 1.25;
+}
+.author-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.author-cat {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .18);
+    color: rgba(255, 247, 240, .92);
+    border: 1px solid rgba(255, 255, 255, .20);
+}
+
+/* ===== Editable Custom Book Links ===== */
+.link-open-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    min-height: 28px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    color: var(--muted-text);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.link-open-btn:hover { border-color: var(--accent); color: var(--accent-color); }
+.link-open-btn.active {
+    background: var(--accentP);
+    border-color: var(--accent);
+    color: var(--accent-color);
+}
+.book-title-link.has-custom-link::after {
+    content: " \1F517";
+    font-size: .74em;
+    opacity: .85;
+}
+.tag-modal-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 4px 0;
+}
+.tag-modal-link-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tag-modal-link-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.link-status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    color: var(--muted-text);
+}
+.link-status-pill.custom {
+    background: var(--accentP);
+    border-color: var(--accent);
+    color: var(--accent-color);
+}
+.tag-modal-link-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 24px;
+}
+.link-reset-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--muted-text);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 30px;
+}
+.link-reset-btn:hover { color: #B91C1C; border-color: #E59A9A; }
+.link-status-msg {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--success-text);
+}
+.link-status-msg.err { color: #B91C1C; }

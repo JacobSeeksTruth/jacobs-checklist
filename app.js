@@ -97,14 +97,58 @@
         return wikiSearchUrl(q);
     }
 
+    // ===== Custom Book Links (default: Wikipedia) =====
+    var CUSTOM_LINKS_KEY = "jacobsChecklistCustomLinks";
+
+    function loadCustomLinks() {
+        try {
+            var raw = localStorage.getItem(CUSTOM_LINKS_KEY);
+            var obj = raw ? JSON.parse(raw) : {};
+            return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+        } catch (e) { return {}; }
+    }
+
+    function saveCustomLinks(map) {
+        try { localStorage.setItem(CUSTOM_LINKS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function customLinkFor(bookId) {
+        var map = loadCustomLinks();
+        return typeof map[bookId] === "string" && map[bookId].trim() ? map[bookId].trim() : null;
+    }
+
+    function normalizeCustomUrl(raw) {
+        var t = String(raw || "").trim();
+        if (!t) return "";
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(t)) t = "https://" + t;
+        try {
+            var u = new URL(t);
+            if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+            return u.href;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function setCustomLink(bookId, rawUrl) {
+        var map = loadCustomLinks();
+        var norm = normalizeCustomUrl(rawUrl);
+        if (norm === null) return false;
+        if (norm === "") delete map[bookId];
+        else map[bookId] = norm;
+        saveCustomLinks(map);
+        return true;
+    }
+
     function makeTitleLink(book, author) {
+        var custom = customLinkFor(book.id);
         var a = document.createElement("a");
-        a.className = "book-title-link";
-        a.href = wikiUrlFor(book, author);
+        a.className = "book-title-link" + (custom ? " has-custom-link" : "");
+        a.href = custom || wikiUrlFor(book, author);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = book.title;
-        a.title = "Open on Wikipedia";
+        a.title = custom ? ("Open custom link: " + custom) : "Open on Wikipedia";
         a.addEventListener("click", function (ev) { ev.stopPropagation(); });
         return a;
     }
@@ -180,20 +224,39 @@
         }
     }
 
-    // Seed "Miracles" only on the very first visit (key never written). If Jacob
-    // deletes it later, the key exists, so it never comes back.
+    var SEED_VERSION_KEY = "jacobsChecklistSeedVersion";
+    var SEEDS = window.JACOBS_CHECKLIST_SEEDS || null;
+
+    // Versioned seed merge: runs once per seed version, merging built-in keywords
+    // and tags into any existing user keywords/tags without overwriting custom ones.
+    // Once recorded, deleted keywords stay deleted.
     function seedKeywordsIfFirstVisit() {
-        var raw = null;
-        try { raw = localStorage.getItem(KEYWORDS_KEY); } catch (e) { return; }
-        if (raw !== null) return;
-        saveKeywords([STARTER_KEYWORD]);
+        var targetVersion = SEEDS && SEEDS.version ? Number(SEEDS.version) : 1;
+        var currentVersion = 0;
+        try { currentVersion = Number(localStorage.getItem(SEED_VERSION_KEY) || "0") || 0; } catch (e) { return; }
+        if (currentVersion >= targetVersion) return;
+
+        var existingKw = loadKeywords();
         var tags = loadTags();
-        STARTER_MIRACLE_IDS.forEach(function (id) {
-            var list = Array.isArray(tags[id]) ? tags[id] : [];
-            if (!list.some(function (k) { return kwKey(k) === kwKey(STARTER_KEYWORD); })) list.push(STARTER_KEYWORD);
-            tags[id] = dedupeKeywords(list);
+        var seedKw = (SEEDS && Array.isArray(SEEDS.keywords)) ? SEEDS.keywords : [STARTER_KEYWORD];
+        var seedTags = (SEEDS && SEEDS.tags && typeof SEEDS.tags === "object") ? SEEDS.tags : { "Miracles": STARTER_MIRACLE_IDS };
+
+        seedKw.forEach(function (k) {
+            if (!findKeyword(existingKw, k)) existingKw.push(k);
+        });
+        saveKeywords(existingKw);
+
+        Object.keys(seedTags).forEach(function (kw) {
+            var real = findKeyword(existingKw, kw) || kw;
+            var ids = Array.isArray(seedTags[kw]) ? seedTags[kw] : [];
+            ids.forEach(function (id) {
+                var list = Array.isArray(tags[id]) ? tags[id] : [];
+                if (!list.some(function (x) { return kwKey(x) === kwKey(real); })) list.push(real);
+                tags[id] = dedupeKeywords(list);
+            });
         });
         saveTags(tags);
+        try { localStorage.setItem(SEED_VERSION_KEY, String(targetVersion)); } catch (e) {}
     }
 
     function loadKeywords() {
@@ -326,6 +389,18 @@
             openTagModal(book, author);
         });
         strip.appendChild(tagBtn);
+        var hasCustom = !!customLinkFor(book.id);
+        var linkBtn = document.createElement("button");
+        linkBtn.type = "button";
+        linkBtn.className = "link-open-btn" + (hasCustom ? " active" : "");
+        linkBtn.textContent = hasCustom ? "🔗 Custom" : "🔗 Link";
+        linkBtn.setAttribute("aria-label", "Edit link for " + book.title);
+        linkBtn.setAttribute("aria-haspopup", "dialog");
+        linkBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            openTagModal(book, author, { focusLink: true });
+        });
+        strip.appendChild(linkBtn);
         if (opts.removeKeyword) {
             var rm = document.createElement("button");
             rm.type = "button";
@@ -362,9 +437,24 @@
               '<p id="tagModalAuthor" class="tag-modal-author"></p>' +
               '<div id="tagModalPills" class="tag-modal-pills" role="group" aria-label="Keywords"></div>' +
               '<form id="tagModalCreateForm" class="kw-create-form">' +
-                '<input id="tagModalNewInput" class="search-input" type="text" maxlength="40" placeholder="Create new keyword &amp; tag (e.g. Alchemy)" aria-label="Create new keyword and tag this book" autocomplete="off">' +
+                '<input id="tagModalNewInput" class="search-input" type="text" maxlength="40" placeholder="New keyword &amp; tag (e.g. Alchemy)" aria-label="Create new keyword and tag this book" autocomplete="off">' +
                 '<button class="kw-add-btn" type="submit">+ Add</button>' +
               '</form>' +
+              '<div class="tag-modal-divider" aria-hidden="true"></div>' +
+              '<div class="tag-modal-link-section">' +
+                '<div class="tag-modal-link-head">' +
+                  '<p class="tag-modal-kicker">Book Link</p>' +
+                  '<span id="tagModalLinkStatus" class="link-status-pill">Default: Wikipedia</span>' +
+                '</div>' +
+                '<form id="tagModalLinkForm" class="kw-create-form">' +
+                  '<input id="tagModalLinkInput" class="search-input" type="text" inputmode="url" placeholder="https://... (blank = Wikipedia)" aria-label="Custom URL for this book" autocomplete="off">' +
+                  '<button class="kw-add-btn" type="submit">Save</button>' +
+                '</form>' +
+                '<div class="tag-modal-link-foot">' +
+                  '<button id="tagModalLinkReset" class="link-reset-btn" type="button" hidden>Reset to Wikipedia</button>' +
+                  '<span id="tagModalLinkMsg" class="link-status-msg" aria-live="polite"></span>' +
+                '</div>' +
+              '</div>' +
               '<button id="tagModalDone" class="tag-modal-done" type="button">Done</button>' +
             '</div>';
         document.body.appendChild(backdrop);
@@ -380,6 +470,28 @@
             setBookKeyword(tagModalBook.id, real, true);
             input.value = "";
             renderTagModalPills();
+            refreshCurrentPage();
+        });
+        backdrop.querySelector("#tagModalLinkForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!tagModalBook) return;
+            var inp = backdrop.querySelector("#tagModalLinkInput");
+            var msg = backdrop.querySelector("#tagModalLinkMsg");
+            var ok = setCustomLink(tagModalBook.id, inp.value);
+            if (!ok) {
+                if (msg) { msg.textContent = "Enter a valid http(s) URL."; msg.classList.add("err"); }
+                return;
+            }
+            if (msg) { msg.classList.remove("err"); msg.textContent = customLinkFor(tagModalBook.id) ? "Custom link saved!" : "Reset to Wikipedia."; }
+            renderTagModalLink();
+            refreshCurrentPage();
+        });
+        backdrop.querySelector("#tagModalLinkReset").addEventListener("click", function () {
+            if (!tagModalBook) return;
+            setCustomLink(tagModalBook.id, "");
+            var msg = backdrop.querySelector("#tagModalLinkMsg");
+            if (msg) { msg.classList.remove("err"); msg.textContent = "Reset to Wikipedia."; }
+            renderTagModalLink();
             refreshCurrentPage();
         });
         document.addEventListener("keydown", function (e) {
@@ -417,7 +529,22 @@
         });
     }
 
-    function openTagModal(book, author) {
+    function renderTagModalLink() {
+        if (!tagModal || !tagModalBook) return;
+        var custom = customLinkFor(tagModalBook.id);
+        var inp = tagModal.querySelector("#tagModalLinkInput");
+        var status = tagModal.querySelector("#tagModalLinkStatus");
+        var resetBtn = tagModal.querySelector("#tagModalLinkReset");
+        if (inp) inp.value = custom || "";
+        if (status) {
+            status.textContent = custom ? "Custom link active" : "Default: Wikipedia";
+            status.classList.toggle("custom", !!custom);
+        }
+        if (resetBtn) resetBtn.hidden = !custom;
+    }
+
+    function openTagModal(book, author, opts) {
+        opts = opts || {};
         buildTagModal();
         tagModalBook = book;
         tagModalAuthor = author;
@@ -425,10 +552,18 @@
         tagModal.querySelector("#tagModalTitle").textContent = book.title;
         tagModal.querySelector("#tagModalAuthor").textContent = author ? author.name : "";
         tagModal.querySelector("#tagModalNewInput").value = "";
+        var msg = tagModal.querySelector("#tagModalLinkMsg");
+        if (msg) { msg.textContent = ""; msg.classList.remove("err"); }
         renderTagModalPills();
+        renderTagModalLink();
         tagModal.hidden = false;
         document.body.classList.add("modal-open");
-        tagModal.querySelector("#tagModalDone").focus();
+        if (opts.focusLink) {
+            var linkInp = tagModal.querySelector("#tagModalLinkInput");
+            if (linkInp) linkInp.focus();
+        } else {
+            tagModal.querySelector("#tagModalDone").focus();
+        }
     }
 
     function closeTagModal() {
@@ -509,6 +644,40 @@
         var state = loadState();
         var stars = loadStars();
         var searchInput = document.getElementById("authorSearch");
+        var categoryFilter = document.getElementById("categoryFilter");
+        var CATEGORY_ORDER = [
+            "Biblical",
+            "Philosophy",
+            "Kabbalah",
+            "Hermeticism",
+            "Gnosticism & Nag Hammadi",
+            "Magic & Grimoires",
+            "Alchemy & Rosicrucianism",
+            "Esotericism & Theosophy",
+            "Eastern Mysticism & Tantra",
+            "Consciousness & Mind",
+            "Mythology, Symbolism & History"
+        ];
+        if (categoryFilter) {
+            var counts = {};
+            AUTHORS.forEach(function (a) {
+                (Array.isArray(a.categories) ? a.categories : []).forEach(function (c) {
+                    counts[c] = (counts[c] || 0) + 1;
+                });
+            });
+            categoryFilter.innerHTML = "";
+            var allOpt = document.createElement("option");
+            allOpt.value = "";
+            allOpt.textContent = "All Categories (" + AUTHORS.length + ")";
+            categoryFilter.appendChild(allOpt);
+            CATEGORY_ORDER.forEach(function (cat) {
+                if (!counts[cat]) return;
+                var opt = document.createElement("option");
+                opt.value = cat;
+                opt.textContent = cat + " (" + counts[cat] + ")";
+                categoryFilter.appendChild(opt);
+            });
+        }
         var summaryCount = document.getElementById("librarySummaryCount");
         var progressFill = document.getElementById("libraryProgressFill");
         var homeTabAuthors = document.getElementById("homeTabAuthors");
@@ -853,6 +1022,7 @@
         function renderHome(filterText) {
             state = loadState();
             var q = (filterText || "").trim().toLowerCase();
+            var selectedCat = categoryFilter ? categoryFilter.value : "";
             var totalBooks = 0;
             var totalDone = 0;
 
@@ -877,7 +1047,13 @@
             var shown = 0;
 
             AUTHORS.forEach(function (a) {
-                if (q && a.name.toLowerCase().indexOf(q) === -1) return;
+                var cats = Array.isArray(a.categories) ? a.categories : [];
+                if (selectedCat && cats.indexOf(selectedCat) === -1) return;
+                if (q) {
+                    var inName = a.name.toLowerCase().indexOf(q) !== -1;
+                    var inBooks = getBooksForAuthor(a, state).some(function (b) { return b.title.toLowerCase().indexOf(q) !== -1; });
+                    if (!inName && !inBooks) return;
+                }
                 shown++;
 
                 var books = getBooksForAuthor(a, state);
@@ -888,23 +1064,47 @@
                 link.href = "authors/" + a.slug + ".html";
                 link.className = "author-btn";
 
+                var mainCol = document.createElement("span");
+                mainCol.className = "author-btn-main";
                 var nameSpan = document.createElement("span");
+                nameSpan.className = "author-btn-name";
                 nameSpan.textContent = a.name;
+                mainCol.appendChild(nameSpan);
+
+                if (cats.length > 0) {
+                    var catWrap = document.createElement("span");
+                    catWrap.className = "author-cats";
+                    cats.forEach(function (c) {
+                        var pill = document.createElement("span");
+                        pill.className = "author-cat";
+                        pill.textContent = c;
+                        catWrap.appendChild(pill);
+                    });
+                    mainCol.appendChild(catWrap);
+                }
 
                 var badge = document.createElement("span");
                 badge.className = "author-badge" + (books.length > 0 && doneCount === books.length ? " all-done" : "");
                 badge.textContent = doneCount + " / " + books.length;
 
-                link.appendChild(nameSpan);
+                link.appendChild(mainCol);
                 link.appendChild(badge);
                 grid.appendChild(link);
             });
+
+            if (homeView === "authors" && sectionTitle) {
+                sectionTitle.textContent = selectedCat
+                    ? (selectedCat + " (" + shown + ")")
+                    : ("Authors & Collections (" + (q ? shown + " of " + AUTHORS.length : AUTHORS.length) + ")");
+            }
 
             if (shown === 0) {
                 var empty = document.createElement("div");
                 empty.className = "empty-state";
                 empty.style.gridColumn = "1 / -1";
-                empty.textContent = 'No authors match "' + filterText + '".';
+                empty.textContent = selectedCat && !q
+                    ? ('No authors in "' + selectedCat + '".')
+                    : ('No authors or titles match "' + filterText + '".');
                 grid.appendChild(empty);
             }
             if (homeView === "starred") renderStarredPanel();
@@ -916,6 +1116,11 @@
         if (searchInput) {
             searchInput.addEventListener("input", function () {
                 renderHome(searchInput.value);
+            });
+        }
+        if (categoryFilter) {
+            categoryFilter.addEventListener("change", function () {
+                renderHome(searchInput ? searchInput.value : "");
             });
         }
         if (homeTabAuthors) homeTabAuthors.addEventListener("click", function () { setHomeView("authors"); });
