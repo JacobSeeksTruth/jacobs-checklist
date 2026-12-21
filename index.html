@@ -42,7 +42,7 @@
         <section class="summary-bar" aria-label="Library Progress">
             <div class="summary-row">
                 <span class="summary-label">Overall Library Progress</span>
-                <span id="librarySummaryCount" class="summary-count">0 / 695 Books Complete</span>
+                <span id="librarySummaryCount" class="summary-count">0 / 893 Books Complete</span>
             </div>
             <div class="progress-track" aria-hidden="true">
                 <div id="libraryProgressFill" class="progress-fill"></div>
@@ -50,18 +50,21 @@
         </section>
 
         <div class="tabs-bar home-tabs" role="tablist" aria-label="Library views">
-            <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors <span id="homeAuthorCount" class="tab-count">46</span></button>
+            <button id="homeTabAuthors" class="tab-btn active" type="button" role="tab" aria-selected="true">Authors <span id="homeAuthorCount" class="tab-count">85</span></button>
             <button id="homeTabStarred" class="tab-btn" type="button" role="tab" aria-selected="false">★ Starred <span id="homeStarredCount" class="tab-count">0</span></button>
             <button id="homeTabComplete" class="tab-btn" type="button" role="tab" aria-selected="false">✓ Complete <span id="homeCompleteCount" class="tab-count">0</span></button>
             <button id="homeTabKeywords" class="tab-btn" type="button" role="tab" aria-selected="false"># Keywords <span id="homeKeywordCount" class="tab-count">0</span></button>
         </div>
 
-        <div class="search-wrap">
+        <div class="search-wrap filter-controls">
+            <select id="categoryFilter" class="category-select" aria-label="Filter authors by category">
+                <option value="">All Categories (85)</option>
+            </select>
             <input id="authorSearch" class="search-input" type="search" placeholder="Filter authors &amp; collections..." aria-label="Filter authors and collections">
         </div>
 
         <section class="volume-section">
-            <h2 id="authorsSectionTitle" class="section-title">Authors &amp; Collections (46)</h2>
+            <h2 id="authorsSectionTitle" class="section-title">Authors &amp; Collections (85)</h2>
             <div id="authorGrid" class="author-grid"></div>
             <div id="homeStarredPanel" hidden>
                 <ul id="homeStarredList" class="book-list"></ul>
@@ -71,7 +74,7 @@
             </div>
             <div id="homeKeywordsPanel" class="keywords-panel" hidden>
                 <form id="kwCreateForm" class="kw-create-form">
-                    <input id="kwNewInput" class="search-input" type="text" maxlength="40" placeholder="Add a new keyword (e.g. Healing, Prophecy)..." aria-label="Add a new keyword" autocomplete="off">
+                    <input id="kwNewInput" class="search-input" type="text" maxlength="40" placeholder="New keyword (e.g. Healing)..." aria-label="Add a new keyword" autocomplete="off">
                     <button class="kw-add-btn" type="submit">+ Add</button>
                 </form>
                 <div id="kwPills" class="kw-pills" role="group" aria-label="Keywords"></div>

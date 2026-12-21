@@ -51,6 +51,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Reprints of Old Rituals",
         "meta": "1879"
       }
+    ],
+    "categories": [
+      "Esotericism & Theosophy",
+      "Mythology, Symbolism & History"
     ]
   },
   {
@@ -167,6 +171,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Viridarium Chymicum",
         "meta": "Daniel Stolcius, 1624"
       }
+    ],
+    "categories": [
+      "Alchemy & Rosicrucianism",
+      "Hermeticism"
     ]
   },
   {
@@ -273,6 +281,46 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "aleister-crowley-6",
         "title": "The Vision and the Voice (Liber 418)",
         "meta": "1911"
+      }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Esotericism & Theosophy"
+    ]
+  },
+  {
+    "slug": "anthony-campbell",
+    "name": "Anthony Campbell",
+    "subtitle": "British physician and author on meditation, consciousness, and complementary medicine.",
+    "categories": [
+      "Consciousness & Mind",
+      "Eastern Mysticism & Tantra"
+    ],
+    "books": [
+      {
+        "id": "anthony-campbell-1",
+        "title": "Acupuncture in Practice: Beyond Points and Meridians",
+        "meta": "2001"
+      },
+      {
+        "id": "anthony-campbell-2",
+        "title": "Homeopathy in Perspective",
+        "meta": "2008"
+      },
+      {
+        "id": "anthony-campbell-3",
+        "title": "Seven States of Consciousness: A Vision of Possibilities Suggested by the Teaching of Maharishi Mahesh Yogi",
+        "meta": "1974"
+      },
+      {
+        "id": "anthony-campbell-4",
+        "title": "TM and the Nature of Enlightenment",
+        "meta": "1976"
+      },
+      {
+        "id": "anthony-campbell-5",
+        "title": "Totality Beliefs and the Religious Imagination",
+        "meta": "2008"
       }
     ]
   },
@@ -428,6 +476,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Unmoved Mover (Passages)",
         "meta": "Metaphysics XII"
       }
+    ],
+    "categories": [
+      "Philosophy"
     ]
   },
   {
@@ -565,6 +616,47 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "The Unknown Philosopher: The Life of Louis Claude de Saint-Martin",
         "meta": "1901"
       }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah",
+      "Alchemy & Rosicrucianism"
+    ]
+  },
+  {
+    "slug": "augustus-le-plongeon",
+    "name": "Augustus Le Plongeon",
+    "subtitle": "British-American antiquarian and photographer who studied Maya ruins and ancient mystery traditions (1825–1908).",
+    "categories": [
+      "Mythology, Symbolism & History",
+      "Esotericism & Theosophy"
+    ],
+    "books": [
+      {
+        "id": "augustus-le-plongeon-1",
+        "title": "Queen Moo and the Egyptian Sphinx",
+        "meta": "1896"
+      },
+      {
+        "id": "augustus-le-plongeon-2",
+        "title": "Queen Moo's Talisman: The Fall of the Maya Empire",
+        "meta": "1902"
+      },
+      {
+        "id": "augustus-le-plongeon-3",
+        "title": "Sacred Mysteries Among the Mayas and the Quiches, 11,500 Years Ago",
+        "meta": "1886"
+      },
+      {
+        "id": "augustus-le-plongeon-4",
+        "title": "The Origin of the Egyptians",
+        "meta": "1900"
+      },
+      {
+        "id": "augustus-le-plongeon-5",
+        "title": "Vestiges of the Mayas",
+        "meta": "1881"
+      }
     ]
   },
   {
@@ -696,6 +788,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "biblical-non-canonical-15",
         "title": "Wisdom of Sirach (Ecclesiasticus)"
       }
+    ],
+    "categories": [
+      "Biblical"
     ]
   },
   {
@@ -728,6 +823,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Sword of Moses (Harba de-Moshe)",
         "meta": "Late antique Hebrew grimoire"
       }
+    ],
+    "categories": [
+      "Biblical",
+      "Magic & Grimoires"
     ]
   },
   {
@@ -779,6 +878,42 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "books-of-solomon-1",
         "title": "Wisdom of Solomon",
         "meta": "Deuterocanonical / Apocrypha"
+      }
+    ],
+    "categories": [
+      "Biblical",
+      "Magic & Grimoires"
+    ]
+  },
+  {
+    "slug": "brian-p-alt",
+    "name": "Brian P. Alt",
+    "subtitle": "Classicist and translator of the Greco-Egyptian Magical Papyri (PGM).",
+    "categories": [
+      "Magic & Grimoires",
+      "Hermeticism"
+    ],
+    "books": [
+      {
+        "id": "brian-p-alt-1",
+        "title": "Interlinear Magic: An Anthology of the Greco-Egyptian Magical Papyri (PGM)",
+        "meta": "2024"
+      }
+    ]
+  },
+  {
+    "slug": "c-e-patterson",
+    "name": "C. E. Patterson",
+    "subtitle": "American physician and New Thought / esoteric writer from Grand Rapids, Michigan.",
+    "categories": [
+      "Consciousness & Mind",
+      "Esotericism & Theosophy"
+    ],
+    "books": [
+      {
+        "id": "c-e-patterson-1",
+        "title": "Knowledge of the Self the Key to Power",
+        "meta": "1905"
       }
     ]
   },
@@ -887,6 +1022,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Two Essays on Analytical Psychology (CW Vol. 7)",
         "meta": "1917–1928"
       }
+    ],
+    "categories": [
+      "Consciousness & Mind",
+      "Alchemy & Rosicrucianism",
+      "Mythology, Symbolism & History"
     ]
   },
   {
@@ -967,6 +1107,68 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Yasna",
         "meta": "Avesta"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Mythology, Symbolism & History",
+      "Esotericism & Theosophy"
+    ]
+  },
+  {
+    "slug": "charles-william-heckethorn",
+    "name": "Charles William Heckethorn",
+    "subtitle": "Swiss-born British author and historian of secret societies (c. 1829–1902).",
+    "categories": [
+      "Mythology, Symbolism & History",
+      "Esotericism & Theosophy"
+    ],
+    "books": [
+      {
+        "id": "charles-william-heckethorn-1",
+        "title": "Lincoln's Inn Fields and the Localities Adjacent",
+        "meta": "1896"
+      },
+      {
+        "id": "charles-william-heckethorn-2",
+        "title": "London Memories: Social, Historical, and Topographical",
+        "meta": "1900"
+      },
+      {
+        "id": "charles-william-heckethorn-3",
+        "title": "London Souvenirs",
+        "meta": "1899"
+      },
+      {
+        "id": "charles-william-heckethorn-4",
+        "title": "Roba d'Italia, or, Italian Lights and Shadows",
+        "meta": "1875"
+      },
+      {
+        "id": "charles-william-heckethorn-5",
+        "title": "The Printers of Basle in the XV. & XVI. Centuries",
+        "meta": "1897"
+      },
+      {
+        "id": "charles-william-heckethorn-6",
+        "title": "The Secret Societies of All Ages and Countries",
+        "meta": "1875"
+      }
+    ]
+  },
+  {
+    "slug": "christopher-a-plaisance",
+    "name": "Christopher A. Plaisance",
+    "subtitle": "Scholar of Western esotericism and Graeco-Egyptian magical traditions.",
+    "categories": [
+      "Magic & Grimoires",
+      "Hermeticism"
+    ],
+    "books": [
+      {
+        "id": "christopher-a-plaisance-1",
+        "title": "Evocating the Gods: Divine Evocation in the Graeco-Egyptian Magical Papyri",
+        "meta": "2020"
+      }
     ]
   },
   {
@@ -1046,6 +1248,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "dead-sea-scrolls-18",
         "title": "Words of the Luminaries (4Q504)"
       }
+    ],
+    "categories": [
+      "Biblical"
     ]
   },
   {
@@ -1153,6 +1358,72 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Through the Gates of Death",
         "meta": "1932"
       }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah",
+      "Esotericism & Theosophy"
+    ]
+  },
+  {
+    "slug": "dirk-gora",
+    "name": "Dirk Gora",
+    "subtitle": "Author of the 1920 historical account of the Russian Revolution and Mennonite settlements.",
+    "categories": [
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "dirk-gora-1",
+        "title": "Russian Dance of Death",
+        "meta": "1920"
+      }
+    ]
+  },
+  {
+    "slug": "dr-jeremy-weiss",
+    "name": "Dr. Jeremy Weiss",
+    "subtitle": "Physician, researcher, and author on practical Jewish magic, Kabbalah, and mysticism.",
+    "categories": [
+      "Kabbalah",
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "dr-jeremy-weiss-1",
+        "title": "The Practical Grimoire of Jewish Magic for Everyone",
+        "meta": "2020"
+      }
+    ]
+  },
+  {
+    "slug": "joe-dispenza",
+    "name": "Dr. Joe Dispenza",
+    "subtitle": "Author and lecturer on neuroscience, meditation, epigenetics, and personal transformation.",
+    "categories": [
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "joe-dispenza-1",
+        "title": "Becoming Supernatural: How Common People Are Doing the Uncommon",
+        "meta": "2017"
+      },
+      {
+        "id": "joe-dispenza-2",
+        "title": "Breaking the Habit of Being Yourself",
+        "meta": "2012"
+      },
+      {
+        "id": "joe-dispenza-3",
+        "title": "Evolve Your Brain: The Science of Changing Your Mind",
+        "meta": "2007"
+      },
+      {
+        "id": "joe-dispenza-4",
+        "title": "You Are the Placebo: Making Your Mind Matter",
+        "meta": "2014"
+      }
     ]
   },
   {
@@ -1164,6 +1435,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "egyptian-books-1",
         "title": "Book of the Dead (Book of Going Forth by Day)"
       }
+    ],
+    "categories": [
+      "Mythology, Symbolism & History",
+      "Magic & Grimoires"
     ]
   },
   {
@@ -1245,6 +1520,66 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "eliphas-levi-15",
         "title": "The Magical Ritual of the Sanctum Regnum",
         "meta": "1896"
+      }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah",
+      "Esotericism & Theosophy"
+    ]
+  },
+  {
+    "slug": "elsie-lincoln-benedict",
+    "name": "Elsie Lincoln Benedict & Ralph Paine Benedict",
+    "subtitle": "American lecturers and pioneers of practical psychology and mental analysis (1885–1970).",
+    "categories": [
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "elsie-lincoln-benedict-1",
+        "title": "Brainology: Understanding, Developing and Training Your Brain",
+        "meta": "1928"
+      },
+      {
+        "id": "elsie-lincoln-benedict-2",
+        "title": "How to Analyze People on Sight: The Five Human Types",
+        "meta": "1921"
+      },
+      {
+        "id": "elsie-lincoln-benedict-3",
+        "title": "How to Get Anything You Want",
+        "meta": "1923"
+      },
+      {
+        "id": "elsie-lincoln-benedict-4",
+        "title": "How to Make More Money",
+        "meta": "1925"
+      },
+      {
+        "id": "elsie-lincoln-benedict-5",
+        "title": "How to Unlock Your Subconscious Mind Through the Science of Mental Analysis",
+        "meta": "1922"
+      },
+      {
+        "id": "elsie-lincoln-benedict-6",
+        "title": "Human Analysis",
+        "meta": "1919"
+      },
+      {
+        "id": "elsie-lincoln-benedict-7",
+        "title": "Practical Psychology",
+        "meta": "1920"
+      },
+      {
+        "id": "elsie-lincoln-benedict-8",
+        "title": "Scientific Mind Training",
+        "meta": "1925"
+      },
+      {
+        "id": "elsie-lincoln-benedict-9",
+        "title": "The Development of Personality",
+        "meta": "1922"
       }
     ]
   },
@@ -1343,6 +1678,52 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "True Christian Religion",
         "meta": "1771"
       }
+    ],
+    "categories": [
+      "Biblical",
+      "Esotericism & Theosophy"
+    ]
+  },
+  {
+    "slug": "emile-coue",
+    "name": "Émile Coué",
+    "subtitle": "French psychologist and pharmacist who pioneered conscious autosuggestion (1857–1926).",
+    "categories": [
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "emile-coue-1",
+        "title": "How to Practice Suggestion and Autosuggestion",
+        "meta": "1923"
+      },
+      {
+        "id": "emile-coue-2",
+        "title": "My Method: Including American Impressions",
+        "meta": "1923"
+      },
+      {
+        "id": "emile-coue-3",
+        "title": "Self Mastery Through Conscious Autosuggestion",
+        "meta": "1922"
+      }
+    ]
+  },
+  {
+    "slug": "felix-john-taylor",
+    "name": "Felix John Taylor",
+    "subtitle": "Author and researcher on the Hermetic Order of the Golden Dawn and the occult revival.",
+    "categories": [
+      "Esotericism & Theosophy",
+      "Magic & Grimoires",
+      "Hermeticism"
+    ],
+    "books": [
+      {
+        "id": "felix-john-taylor-1",
+        "title": "The Hermetic Order of the Golden Dawn",
+        "meta": "2026"
+      }
     ]
   },
   {
@@ -1365,6 +1746,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "In Scripturam Sacram Problemata (Problems on Sacred Scripture)",
         "meta": "1536"
       }
+    ],
+    "categories": [
+      "Kabbalah",
+      "Hermeticism",
+      "Philosophy"
     ]
   },
   {
@@ -1462,6 +1848,58 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Valerius Terminus of the Interpretation of Nature",
         "meta": "1603"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Alchemy & Rosicrucianism"
+    ]
+  },
+  {
+    "slug": "frederick-carter",
+    "name": "Frederick Carter",
+    "subtitle": "English artist, writer, and scholar of alchemical and astrological symbolism (1883–1967).",
+    "categories": [
+      "Alchemy & Rosicrucianism",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "frederick-carter-1",
+        "title": "D. H. Lawrence and the Body Mystical",
+        "meta": "1932"
+      },
+      {
+        "id": "frederick-carter-2",
+        "title": "Symbols of Revelation",
+        "meta": "1934"
+      },
+      {
+        "id": "frederick-carter-3",
+        "title": "The Dragon of Revelation",
+        "meta": "1931"
+      },
+      {
+        "id": "frederick-carter-4",
+        "title": "The Dragon of the Alchemists",
+        "meta": "1926"
+      }
+    ]
+  },
+  {
+    "slug": "frederick-j-veldman",
+    "name": "Frederick J. Veldman",
+    "subtitle": "Scholar of Neoplatonic theurgy, sacred number, and spiritual liberation.",
+    "categories": [
+      "Philosophy",
+      "Hermeticism",
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "frederick-j-veldman-1",
+        "title": "Theurgy and Numbers: Purification, Liberation and Salvation of the Soul",
+        "meta": "2012"
+      }
     ]
   },
   {
@@ -1554,6 +1992,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Views from the Real World (by Gurdjieff)",
         "meta": "1973"
       }
+    ],
+    "categories": [
+      "Consciousness & Mind",
+      "Esotericism & Theosophy"
     ]
   },
   {
@@ -1646,6 +2088,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Summa Terminorum Metaphysicorum",
         "meta": "1609"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Hermeticism",
+      "Magic & Grimoires"
     ]
   },
   {
@@ -1691,6 +2138,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "giovanni-pico-della-mirandola-8",
         "title": "Twelve Rules of Spiritual Battle"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Kabbalah",
+      "Hermeticism"
     ]
   },
   {
@@ -1904,6 +2356,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "meta": "Nag Hammadi Codex IX"
       },
       {
+        "id": "gnostic-gospels-49",
+        "title": "The Book of Zoroaster",
+        "meta": "Nag Hammadi / Apocryphon of John"
+      },
+      {
         "id": "gnostic-gospels-15",
         "title": "The Thunder, Perfect Mind",
         "meta": "Nag Hammadi Codex VI"
@@ -1938,6 +2395,109 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Zostrianos",
         "meta": "Nag Hammadi Codex VIII"
       }
+    ],
+    "categories": [
+      "Gnosticism & Nag Hammadi",
+      "Biblical"
+    ]
+  },
+  {
+    "slug": "hans-dieter-betz",
+    "name": "Hans Dieter Betz",
+    "subtitle": "Scholar of New Testament, early Christianity, and editor of the Greek Magical Papyri in Translation (born 1931).",
+    "categories": [
+      "Magic & Grimoires",
+      "Biblical",
+      "Hermeticism"
+    ],
+    "books": [
+      {
+        "id": "hans-dieter-betz-1",
+        "title": "2 Corinthians 8 and 9: A Commentary",
+        "meta": "1985"
+      },
+      {
+        "id": "hans-dieter-betz-2",
+        "title": "Essays on the Sermon on the Mount",
+        "meta": "1985"
+      },
+      {
+        "id": "hans-dieter-betz-3",
+        "title": "Galatians: A Commentary on Paul's Letter to the Churches in Galatia",
+        "meta": "1979"
+      },
+      {
+        "id": "hans-dieter-betz-4",
+        "title": "Hellenismus und Urchristentum",
+        "meta": "1990"
+      },
+      {
+        "id": "hans-dieter-betz-5",
+        "title": "The 'Mithras Liturgy': Text, Translation, and Commentary",
+        "meta": "2003"
+      },
+      {
+        "id": "hans-dieter-betz-6",
+        "title": "The Greek Magical Papyri in Translation (Volume One: Texts)",
+        "meta": "1986"
+      },
+      {
+        "id": "hans-dieter-betz-7",
+        "title": "The Sermon on the Mount: A Commentary",
+        "meta": "1995"
+      }
+    ]
+  },
+  {
+    "slug": "harold-roth",
+    "name": "Harold Roth",
+    "subtitle": "Author, artist, and scholar of traditional plant magic and ancient grimoires.",
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah"
+    ],
+    "books": [
+      {
+        "id": "harold-roth-1",
+        "title": "The Magic of the Sword of Moses: A Practical Guide to Its Spells, Amulets, and Ritual",
+        "meta": "2022"
+      },
+      {
+        "id": "harold-roth-2",
+        "title": "The Witching Herbs: 13 Essential Plants and Herbs for Your Magical Garden",
+        "meta": "2017"
+      }
+    ]
+  },
+  {
+    "slug": "harriet-murray-aynsley",
+    "name": "Harriet Murray-Aynsley",
+    "subtitle": "British traveler and scholar of comparative religious symbolism (1827–1898).",
+    "categories": [
+      "Mythology, Symbolism & History",
+      "Eastern Mysticism & Tantra"
+    ],
+    "books": [
+      {
+        "id": "harriet-murray-aynsley-1",
+        "title": "An Account of a Three Months' Tour from Simla Through Bussahir, Kunowar and Spiti, to Lahoul",
+        "meta": "1882"
+      },
+      {
+        "id": "harriet-murray-aynsley-2",
+        "title": "Our Tour in Southern India",
+        "meta": "1883"
+      },
+      {
+        "id": "harriet-murray-aynsley-3",
+        "title": "Our Visit to Hindostán, Kashmir, and Ladakh",
+        "meta": "1879"
+      },
+      {
+        "id": "harriet-murray-aynsley-4",
+        "title": "Symbolism of the East and West",
+        "meta": "1900"
+      }
     ]
   },
   {
@@ -1970,6 +2530,42 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Fourth Book of Occult Philosophy (Of Magical Ceremonies)",
         "meta": "1559 · Attributed"
       }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah",
+      "Hermeticism"
+    ]
+  },
+  {
+    "slug": "heinrich-kramer",
+    "name": "Heinrich Kramer",
+    "subtitle": "German Dominican friar and author of the infamous witch-hunting treatise Malleus Maleficarum (c. 1430–1505).",
+    "categories": [
+      "Magic & Grimoires",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "heinrich-kramer-1",
+        "title": "Malleus Maleficarum (The Hammer of Witches)",
+        "meta": "1487"
+      },
+      {
+        "id": "heinrich-kramer-2",
+        "title": "Opusculum in Errores Monarchiae Antonii de Rosellis",
+        "meta": "1499"
+      },
+      {
+        "id": "heinrich-kramer-3",
+        "title": "Several Discourses and Various Sermons upon the Most Holy Sacrament of the Eucharist",
+        "meta": "1496"
+      },
+      {
+        "id": "heinrich-kramer-4",
+        "title": "The Shield of Defence of the Holy Roman Church Against the Picards and Waldenses",
+        "meta": "c. 1500"
+      }
     ]
   },
   {
@@ -1977,6 +2573,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
     "name": "Helena Blavatsky",
     "subtitle": "Co-founder of the Theosophical Society and esoteric author (1831–1891).",
     "books": [
+      {
+        "id": "helena-blavatsky-11",
+        "title": "Cosmic Evolution (The Secret Doctrine, Vol. I)",
+        "meta": "1888"
+      },
       {
         "id": "helena-blavatsky-2",
         "title": "From the Caves and Jungles of Hindostan",
@@ -2027,6 +2628,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Transactions of the Blavatsky Lodge",
         "meta": "1890–1891"
       }
+    ],
+    "categories": [
+      "Esotericism & Theosophy",
+      "Eastern Mysticism & Tantra"
     ]
   },
   {
@@ -2077,6 +2682,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "hermeticism-hermes-4",
         "title": "Virgin of the World (Kore Kosmou)"
       }
+    ],
+    "categories": [
+      "Hermeticism",
+      "Philosophy"
     ]
   },
   {
@@ -2108,6 +2717,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "iamblichus-6",
         "title": "The Theology of Arithmetic (attributed to Iamblichus)"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Magic & Grimoires",
+      "Hermeticism"
     ]
   },
   {
@@ -2190,6 +2804,72 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Twelve Steps to Spiritual Enlightenment",
         "meta": "1969"
       }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Kabbalah",
+      "Alchemy & Rosicrucianism"
+    ]
+  },
+  {
+    "slug": "jack-tresidder",
+    "name": "Jack Tresidder",
+    "subtitle": "Author and editor specializing in world symbolism, mythology, and iconography.",
+    "categories": [
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "jack-tresidder-1",
+        "title": "1,001 Symbols: An Illustrated Guide to Imagery and Its Meaning",
+        "meta": "2003"
+      },
+      {
+        "id": "jack-tresidder-2",
+        "title": "Dictionary of Symbols: An Illustrated Guide to Traditional Images, Icons, and Emblems",
+        "meta": "1997"
+      },
+      {
+        "id": "jack-tresidder-3",
+        "title": "Symbols and Their Meanings",
+        "meta": "2000"
+      },
+      {
+        "id": "jack-tresidder-4",
+        "title": "The Complete Dictionary of Symbols",
+        "meta": "2004"
+      },
+      {
+        "id": "jack-tresidder-5",
+        "title": "The Watkins Dictionary of Symbols",
+        "meta": "2008"
+      }
+    ]
+  },
+  {
+    "slug": "jacques-mercier",
+    "name": "Jacques Mercier",
+    "subtitle": "French anthropologist and leading authority on Ethiopian talismanic art and magic scrolls.",
+    "categories": [
+      "Magic & Grimoires",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "jacques-mercier-1",
+        "title": "Art That Heals: The Image as Medicine in Ethiopia",
+        "meta": "1997"
+      },
+      {
+        "id": "jacques-mercier-2",
+        "title": "Asrès, le magicien éthiopien",
+        "meta": "1988"
+      },
+      {
+        "id": "jacques-mercier-3",
+        "title": "Ethiopian Magic Scrolls",
+        "meta": "1979"
+      }
     ]
   },
   {
@@ -2246,6 +2926,128 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "jakob-bohme-10",
         "title": "The Way to Christ",
         "meta": "1624"
+      }
+    ],
+    "categories": [
+      "Esotericism & Theosophy",
+      "Alchemy & Rosicrucianism",
+      "Biblical"
+    ]
+  },
+  {
+    "slug": "janet-stewart-farrar",
+    "name": "Janet & Stewart Farrar",
+    "subtitle": "British authors and teachers of modern witchcraft and pagan ritual.",
+    "categories": [
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "janet-stewart-farrar-1",
+        "title": "A Witches' Bible: The Complete Witches' Handbook",
+        "meta": "1984"
+      },
+      {
+        "id": "janet-stewart-farrar-2",
+        "title": "Eight Sabbats for Witches",
+        "meta": "1981"
+      },
+      {
+        "id": "janet-stewart-farrar-3",
+        "title": "Spells and How They Work",
+        "meta": "1990"
+      },
+      {
+        "id": "janet-stewart-farrar-4",
+        "title": "The Life and Times of a Modern Witch",
+        "meta": "1987"
+      },
+      {
+        "id": "janet-stewart-farrar-5",
+        "title": "The Witches' God",
+        "meta": "1989"
+      },
+      {
+        "id": "janet-stewart-farrar-6",
+        "title": "The Witches' Goddess",
+        "meta": "1987"
+      },
+      {
+        "id": "janet-stewart-farrar-7",
+        "title": "The Witches' Way: Principles, Rituals and Beliefs of Modern Witchcraft",
+        "meta": "1984"
+      },
+      {
+        "id": "janet-stewart-farrar-8",
+        "title": "What Witches Do (by Stewart Farrar)",
+        "meta": "1971"
+      }
+    ]
+  },
+  {
+    "slug": "johann-wolfgang-von-goethe",
+    "name": "Johann Wolfgang von Goethe",
+    "subtitle": "German poet, playwright, scientist, and philosopher — author of Faust and Walpurgis Night (1749–1832).",
+    "categories": [
+      "Philosophy",
+      "Alchemy & Rosicrucianism",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "johann-wolfgang-von-goethe-1",
+        "title": "Elective Affinities (Die Wahlverwandtschaften)",
+        "meta": "1809"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-2",
+        "title": "Faust, Part One (includes Walpurgis Night)",
+        "meta": "1808"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-3",
+        "title": "Faust, Part Two",
+        "meta": "1832"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-4",
+        "title": "Italian Journey (Italienische Reise)",
+        "meta": "1816–1817"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-5",
+        "title": "Maxims and Reflections",
+        "meta": "1833"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-6",
+        "title": "Metamorphosis of Plants",
+        "meta": "1790"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-7",
+        "title": "The Green Snake and the Beautiful Lily (Das Märchen)",
+        "meta": "1795"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-8",
+        "title": "The Sorrows of Young Werther",
+        "meta": "1774"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-9",
+        "title": "Theory of Colours (Zur Farbenlehre)",
+        "meta": "1810"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-10",
+        "title": "West–Eastern Divan",
+        "meta": "1819"
+      },
+      {
+        "id": "johann-wolfgang-von-goethe-11",
+        "title": "Wilhelm Meister's Apprenticeship",
+        "meta": "1795–1796"
       }
     ]
   },
@@ -2329,6 +3131,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Tertius Interveniens",
         "meta": "1610"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Hermeticism"
     ]
   },
   {
@@ -2366,6 +3172,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Vocabularius Breviloquus",
         "meta": "1475"
       }
+    ],
+    "categories": [
+      "Kabbalah",
+      "Biblical",
+      "Magic & Grimoires"
     ]
   },
   {
@@ -2412,6 +3223,72 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "john-dee-8",
         "title": "The Private Diary of Dr. John Dee",
         "meta": "1842"
+      }
+    ],
+    "categories": [
+      "Magic & Grimoires",
+      "Hermeticism",
+      "Alchemy & Rosicrucianism"
+    ]
+  },
+  {
+    "slug": "joseph-b-lumpkin",
+    "name": "Joseph B. Lumpkin",
+    "subtitle": "Author and editor of ancient apocrypha, Enochian literature, and Gnostic scripture editions.",
+    "categories": [
+      "Biblical",
+      "Gnosticism & Nag Hammadi"
+    ],
+    "books": [
+      {
+        "id": "joseph-b-lumpkin-1",
+        "title": "Fallen Angels, the Watchers, and the Origins of Evil",
+        "meta": "2006"
+      },
+      {
+        "id": "joseph-b-lumpkin-2",
+        "title": "Mystical Christianity: Beyond Doctrine, Beyond Denomination",
+        "meta": "2003"
+      },
+      {
+        "id": "joseph-b-lumpkin-3",
+        "title": "The Apocrypha: Including Books from the Ethiopic Bible",
+        "meta": "2009"
+      },
+      {
+        "id": "joseph-b-lumpkin-4",
+        "title": "The Books of Enoch: The Angels, the Watchers and the Nephilim",
+        "meta": "2009"
+      },
+      {
+        "id": "joseph-b-lumpkin-5",
+        "title": "The Gnostic Gospels of Philip, Mary Magdalene, and Thomas",
+        "meta": "2006"
+      },
+      {
+        "id": "joseph-b-lumpkin-6",
+        "title": "The Gnostic Scriptures: History, Theology, and the Sacred Feminine",
+        "meta": "2006"
+      },
+      {
+        "id": "joseph-b-lumpkin-7",
+        "title": "The Gospel of Mary Magdalene",
+        "meta": "2006"
+      },
+      {
+        "id": "joseph-b-lumpkin-8",
+        "title": "The Lost Book of Enoch: A Comprehensive Transliteration",
+        "meta": "2005"
+      },
+      {
+        "id": "joseph-b-lumpkin-9",
+        "title": "The Sophia of Jesus Christ and Eugnostos the Blessed: The Divine Feminine and the Gnostic Way",
+        "meta": "2014"
+      },
+      {
+        "id": "joseph-b-lumpkin-10",
+        "title": "The War Scroll: The War of the Sons of Light Against the Sons of Darkness",
+        "meta": "2014"
       }
     ]
   },
@@ -2468,6 +3345,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "kabbalah-9",
         "title": "Tomer Devorah (The Palm Tree of Deborah, by Moses Cordovero)"
       }
+    ],
+    "categories": [
+      "Kabbalah",
+      "Biblical"
     ]
   },
   {
@@ -2524,6 +3405,31 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "king-james-4",
         "title": "The True Law of Free Monarchies",
         "meta": "1598"
+      }
+    ],
+    "categories": [
+      "Biblical",
+      "Magic & Grimoires"
+    ]
+  },
+  {
+    "slug": "lee-sannella",
+    "name": "Lee Sannella",
+    "subtitle": "American psychiatrist and ophthalmologist who researched kundalini awakening and spiritual emergence (1916–2011).",
+    "categories": [
+      "Eastern Mysticism & Tantra",
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "lee-sannella-1",
+        "title": "Kundalini: Psychosis or Transcendence?",
+        "meta": "1976"
+      },
+      {
+        "id": "lee-sannella-2",
+        "title": "The Kundalini Experience: Psychosis or Transcendence?",
+        "meta": "1987"
       }
     ]
   },
@@ -2661,7 +3567,17 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "manly-p-hall-11",
         "title": "Twelve World Teachers",
         "meta": "1937"
+      },
+      {
+        "id": "manly-p-hall-27",
+        "title": "Unseen Forces",
+        "meta": "1923"
       }
+    ],
+    "categories": [
+      "Esotericism & Theosophy",
+      "Philosophy",
+      "Mythology, Symbolism & History"
     ]
   },
   {
@@ -2717,6 +3633,92 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "marsilio-ficino-4",
         "title": "Theologia Platonica de Immortalitate Animae (Platonic Theology)",
         "meta": "1482"
+      }
+    ],
+    "categories": [
+      "Philosophy",
+      "Hermeticism",
+      "Magic & Grimoires"
+    ]
+  },
+  {
+    "slug": "michelle-belanger",
+    "name": "Michelle Belanger",
+    "subtitle": "American occult author, paranormal researcher, and demonology encyclopedist (born 1973).",
+    "categories": [
+      "Magic & Grimoires",
+      "Esotericism & Theosophy"
+    ],
+    "books": [
+      {
+        "id": "michelle-belanger-1",
+        "title": "Chasing Infinity",
+        "meta": "2010"
+      },
+      {
+        "id": "michelle-belanger-2",
+        "title": "D is for Demon",
+        "meta": "2010"
+      },
+      {
+        "id": "michelle-belanger-3",
+        "title": "Haunting Experiences",
+        "meta": "2009"
+      },
+      {
+        "id": "michelle-belanger-4",
+        "title": "House Kheperu Archives: The Outer Teachings of House Kheperu",
+        "meta": "2011"
+      },
+      {
+        "id": "michelle-belanger-5",
+        "title": "Psychic Dreamwalking",
+        "meta": "2006"
+      },
+      {
+        "id": "michelle-belanger-6",
+        "title": "Sacred Hunger",
+        "meta": "2005"
+      },
+      {
+        "id": "michelle-belanger-7",
+        "title": "Soul Songs from Distant Shores",
+        "meta": "2005"
+      },
+      {
+        "id": "michelle-belanger-8",
+        "title": "The Dictionary of Demons: Names of the Damned",
+        "meta": "2010"
+      },
+      {
+        "id": "michelle-belanger-9",
+        "title": "The Ghost Hunter's Survival Guide",
+        "meta": "2009"
+      },
+      {
+        "id": "michelle-belanger-10",
+        "title": "The Psychic Energy Codex",
+        "meta": "2007"
+      },
+      {
+        "id": "michelle-belanger-11",
+        "title": "The Psychic Vampire Codex",
+        "meta": "2004"
+      },
+      {
+        "id": "michelle-belanger-12",
+        "title": "The Vampire Ritual Book",
+        "meta": "2007"
+      },
+      {
+        "id": "michelle-belanger-13",
+        "title": "The Watcher Angel Tarot Guidebook",
+        "meta": "2011"
+      },
+      {
+        "id": "michelle-belanger-14",
+        "title": "Walking the Twilight Path",
+        "meta": "2008"
       }
     ]
   },
@@ -2804,6 +3806,132 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "paracelsus-3",
         "title": "Von der Frantzösischen Kranckheit Drey Bücher",
         "meta": "1530"
+      }
+    ],
+    "categories": [
+      "Alchemy & Rosicrucianism",
+      "Magic & Grimoires",
+      "Hermeticism"
+    ]
+  },
+  {
+    "slug": "peter-j-carroll",
+    "name": "Peter J. Carroll",
+    "subtitle": "British occultist, co-founder of the Illuminates of Thanateros, and pioneer of chaos magic (1953–2026).",
+    "categories": [
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "peter-j-carroll-1",
+        "title": "Epoch: The Esotericon & Portals of Chaos",
+        "meta": "2014"
+      },
+      {
+        "id": "peter-j-carroll-2",
+        "title": "Interview with a Wizard",
+        "meta": "2022"
+      },
+      {
+        "id": "peter-j-carroll-3",
+        "title": "Liber Kaos",
+        "meta": "1992"
+      },
+      {
+        "id": "peter-j-carroll-4",
+        "title": "Liber Null & Psychonaut: An Introduction to Chaos Magic",
+        "meta": "1987"
+      },
+      {
+        "id": "peter-j-carroll-5",
+        "title": "Psybermagick: Advanced Ideas in Chaos Magick",
+        "meta": "1996"
+      },
+      {
+        "id": "peter-j-carroll-6",
+        "title": "The Apophenion: A Chaos Magic Paradigm",
+        "meta": "2008"
+      },
+      {
+        "id": "peter-j-carroll-7",
+        "title": "The Octavo: A Sorcerer-Scientist's Grimoire",
+        "meta": "2010"
+      },
+      {
+        "id": "peter-j-carroll-8",
+        "title": "This Is Chaos: Embracing the Future of Magic",
+        "meta": "2025"
+      }
+    ]
+  },
+  {
+    "slug": "peter-kelder",
+    "name": "Peter Kelder",
+    "subtitle": "Author of the 1939 booklet introducing the Five Tibetan Rites of rejuvenation.",
+    "categories": [
+      "Eastern Mysticism & Tantra",
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "peter-kelder-1",
+        "title": "Ancient Secret of the Fountain of Youth",
+        "meta": "1985"
+      },
+      {
+        "id": "peter-kelder-2",
+        "title": "The Eye of Revelation: Ancient Anti-Aging Secrets of the Five Tibetan Rites",
+        "meta": "1939"
+      }
+    ]
+  },
+  {
+    "slug": "phil-hine",
+    "name": "Phil Hine",
+    "subtitle": "British occultist and author of foundational chaos magic and modern shamanism texts.",
+    "categories": [
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "phil-hine-1",
+        "title": "Chaos Servitors: A User Guide",
+        "meta": "1991"
+      },
+      {
+        "id": "phil-hine-2",
+        "title": "Condensed Chaos: An Introduction to Chaos Magic",
+        "meta": "1992"
+      },
+      {
+        "id": "phil-hine-3",
+        "title": "Hine's Varieties: Chaos & Beyond",
+        "meta": "2019"
+      },
+      {
+        "id": "phil-hine-4",
+        "title": "Prime Chaos",
+        "meta": "1993"
+      },
+      {
+        "id": "phil-hine-5",
+        "title": "The Pseudonomicon",
+        "meta": "2004"
+      },
+      {
+        "id": "phil-hine-6",
+        "title": "Touched by Fire (Techniques of Modern Shamanism, Vol. 3)",
+        "meta": "1989"
+      },
+      {
+        "id": "phil-hine-7",
+        "title": "Two Worlds & Inbetween (Techniques of Modern Shamanism, Vol. 2)",
+        "meta": "1989"
+      },
+      {
+        "id": "phil-hine-8",
+        "title": "Walking Between the Worlds (Techniques of Modern Shamanism, Vol. 1)",
+        "meta": "1986"
       }
     ]
   },
@@ -2928,6 +4056,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "philo-of-alexandria-29",
         "title": "Who Is the Heir of Divine Things?"
       }
+    ],
+    "categories": [
+      "Biblical",
+      "Philosophy"
     ]
   },
   {
@@ -3101,6 +4233,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "plato-26",
         "title": "Timaeus"
       }
+    ],
+    "categories": [
+      "Philosophy"
     ]
   },
   {
@@ -3142,6 +4277,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "plotinus-8",
         "title": "Third Ennead (Fate, Providence and Time)"
       }
+    ],
+    "categories": [
+      "Philosophy"
     ]
   },
   {
@@ -3213,6 +4351,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "proclus-16",
         "title": "Ten Problems Concerning Providence"
       }
+    ],
+    "categories": [
+      "Philosophy",
+      "Hermeticism"
     ]
   },
   {
@@ -3254,6 +4396,161 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "pythagoras-6",
         "title": "The Theology of Arithmetic (attributed to Iamblichus)",
         "meta": "Pythagorean tradition"
+      }
+    ],
+    "categories": [
+      "Philosophy"
+    ]
+  },
+  {
+    "slug": "r-j-stewart",
+    "name": "R. J. Stewart",
+    "subtitle": "Scottish composer, author, and teacher of Celtic mythology, fairy tradition, and magical arts (born 1949).",
+    "categories": [
+      "Mythology, Symbolism & History",
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "r-j-stewart-1",
+        "title": "Advanced Magical Arts",
+        "meta": "1988"
+      },
+      {
+        "id": "r-j-stewart-2",
+        "title": "Celebrating the Male Mysteries",
+        "meta": "1991"
+      },
+      {
+        "id": "r-j-stewart-3",
+        "title": "Celtic Gods, Celtic Goddesses",
+        "meta": "1990"
+      },
+      {
+        "id": "r-j-stewart-4",
+        "title": "Earth Light",
+        "meta": "1992"
+      },
+      {
+        "id": "r-j-stewart-5",
+        "title": "Living Magical Arts",
+        "meta": "1987"
+      },
+      {
+        "id": "r-j-stewart-6",
+        "title": "Power Within the Land",
+        "meta": "1992"
+      },
+      {
+        "id": "r-j-stewart-7",
+        "title": "The Living World of Faery",
+        "meta": "1995"
+      },
+      {
+        "id": "r-j-stewart-8",
+        "title": "The Miracle Tree",
+        "meta": "2003"
+      },
+      {
+        "id": "r-j-stewart-9",
+        "title": "The Spiritual Dimensions of Music",
+        "meta": "1990"
+      },
+      {
+        "id": "r-j-stewart-10",
+        "title": "The Underworld Initiation",
+        "meta": "1985"
+      },
+      {
+        "id": "r-j-stewart-11",
+        "title": "The Way of Merlin",
+        "meta": "1991"
+      },
+      {
+        "id": "r-j-stewart-12",
+        "title": "Walker Between Worlds",
+        "meta": "1996"
+      }
+    ]
+  },
+  {
+    "slug": "ray-sherwin",
+    "name": "Ray Sherwin",
+    "subtitle": "British occultist and co-founder of the chaos magic movement (born 1952).",
+    "categories": [
+      "Magic & Grimoires"
+    ],
+    "books": [
+      {
+        "id": "ray-sherwin-1",
+        "title": "The Book of Results",
+        "meta": "1978"
+      },
+      {
+        "id": "ray-sherwin-2",
+        "title": "The Theatre of Magick",
+        "meta": "1982"
+      }
+    ]
+  },
+  {
+    "slug": "rene-descartes",
+    "name": "René Descartes",
+    "subtitle": "French philosopher, mathematician, and scientist — founder of modern rationalism (1596–1650).",
+    "categories": [
+      "Philosophy",
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "rene-descartes-1",
+        "title": "Compendium Musicae",
+        "meta": "1618 / 1650"
+      },
+      {
+        "id": "rene-descartes-2",
+        "title": "Description of the Human Body",
+        "meta": "1647"
+      },
+      {
+        "id": "rene-descartes-3",
+        "title": "Discourse on the Method",
+        "meta": "1637"
+      },
+      {
+        "id": "rene-descartes-4",
+        "title": "La Géométrie",
+        "meta": "1637"
+      },
+      {
+        "id": "rene-descartes-5",
+        "title": "Meditations on First Philosophy",
+        "meta": "1641"
+      },
+      {
+        "id": "rene-descartes-6",
+        "title": "Principles of Philosophy",
+        "meta": "1644"
+      },
+      {
+        "id": "rene-descartes-7",
+        "title": "Rules for the Direction of the Mind (Regulae ad Directionem Ingenii)",
+        "meta": "1628 / 1684"
+      },
+      {
+        "id": "rene-descartes-8",
+        "title": "The Passions of the Soul",
+        "meta": "1649"
+      },
+      {
+        "id": "rene-descartes-9",
+        "title": "The Search for Truth by Natural Light",
+        "meta": "1701"
+      },
+      {
+        "id": "rene-descartes-10",
+        "title": "The World (Le Monde) and Treatise on Man (L'Homme)",
+        "meta": "1633 / 1664"
       }
     ]
   },
@@ -3317,6 +4614,88 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "Veritatis Proscenium",
         "meta": "1621"
       }
+    ],
+    "categories": [
+      "Hermeticism",
+      "Alchemy & Rosicrucianism",
+      "Kabbalah"
+    ]
+  },
+  {
+    "slug": "robert-h-thouless",
+    "name": "Robert H. Thouless",
+    "subtitle": "British psychologist, parapsychologist, and author on the psychology of religion (1894–1984).",
+    "categories": [
+      "Consciousness & Mind",
+      "Philosophy"
+    ],
+    "books": [
+      {
+        "id": "robert-h-thouless-1",
+        "title": "An Introduction to the Psychology of Religion",
+        "meta": "1923"
+      },
+      {
+        "id": "robert-h-thouless-2",
+        "title": "Control of the Mind",
+        "meta": "1929"
+      },
+      {
+        "id": "robert-h-thouless-3",
+        "title": "Experimental Psychical Research",
+        "meta": "1963"
+      },
+      {
+        "id": "robert-h-thouless-4",
+        "title": "From Anecdote to Experiment in Psychical Research",
+        "meta": "1972"
+      },
+      {
+        "id": "robert-h-thouless-5",
+        "title": "How to Think Straight",
+        "meta": "1948"
+      },
+      {
+        "id": "robert-h-thouless-6",
+        "title": "Mind and Consciousness in Experimental Psychology",
+        "meta": "1963"
+      },
+      {
+        "id": "robert-h-thouless-7",
+        "title": "Rationality and Prejudice",
+        "meta": "1964"
+      },
+      {
+        "id": "robert-h-thouless-8",
+        "title": "Social Psychology",
+        "meta": "1925"
+      },
+      {
+        "id": "robert-h-thouless-9",
+        "title": "Straight and Crooked Thinking",
+        "meta": "1930"
+      },
+      {
+        "id": "robert-h-thouless-10",
+        "title": "The Lady Julian: A Psychological Study",
+        "meta": "1924"
+      }
+    ]
+  },
+  {
+    "slug": "robert-hewitt-brown",
+    "name": "Robert Hewitt Brown",
+    "subtitle": "American Masonic scholar and author on astral symbolism and Freemasonry (1833–1908).",
+    "categories": [
+      "Esotericism & Theosophy",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "robert-hewitt-brown-1",
+        "title": "Stellar Theology and Masonic Astronomy",
+        "meta": "1882"
+      }
     ]
   },
   {
@@ -3344,6 +4723,10 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "The Chymical Wedding of Christian Rosenkreutz",
         "meta": "1616"
       }
+    ],
+    "categories": [
+      "Alchemy & Rosicrucianism",
+      "Esotericism & Theosophy"
     ]
   },
   {
@@ -3355,6 +4738,11 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "rudolf-steiner-1",
         "title": "An Outline of Esoteric Science",
         "meta": "1910"
+      },
+      {
+        "id": "rudolf-steiner-11",
+        "title": "Atlantis and Lemuria",
+        "meta": "1911"
       },
       {
         "id": "rudolf-steiner-2",
@@ -3399,6 +4787,33 @@ window.JACOBS_CHECKLIST_AUTHORS = [
       {
         "id": "rudolf-steiner-10",
         "title": "Truth and Knowledge",
+        "meta": "1892"
+      }
+    ],
+    "categories": [
+      "Esotericism & Theosophy",
+      "Consciousness & Mind",
+      "Philosophy"
+    ]
+  },
+  {
+    "slug": "simon-magus",
+    "name": "Simon Magus",
+    "subtitle": "1st-century Samaritan religious figure, proto-Gnostic teacher, and subject of classic esoteric studies.",
+    "categories": [
+      "Gnosticism & Nag Hammadi",
+      "Magic & Grimoires",
+      "Biblical"
+    ],
+    "books": [
+      {
+        "id": "simon-magus-1",
+        "title": "Apophasis Megale (The Great Announcement) (Attributed Fragments)",
+        "meta": "1st–2nd century AD"
+      },
+      {
+        "id": "simon-magus-2",
+        "title": "Simon Magus: An Essay on the Founder of Simonianism (by G. R. S. Mead)",
         "meta": "1892"
       }
     ]
@@ -3503,6 +4918,9 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "title": "The Unexamined Life Is Not Worth Living (Passages)",
         "meta": "Plato's Apology"
       }
+    ],
+    "categories": [
+      "Philosophy"
     ]
   },
   {
@@ -3577,6 +4995,66 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "stoics-16",
         "title": "On Tranquility of Mind (by Seneca)"
       }
+    ],
+    "categories": [
+      "Philosophy"
+    ]
+  },
+  {
+    "slug": "thomas-ashley-farrand",
+    "name": "Thomas Ashley-Farrand",
+    "subtitle": "American author and teacher of Sanskrit mantra meditation and sacred sound (1945–2010).",
+    "categories": [
+      "Eastern Mysticism & Tantra",
+      "Consciousness & Mind"
+    ],
+    "books": [
+      {
+        "id": "thomas-ashley-farrand-1",
+        "title": "Chakra Mantras: Liberate Your Spiritual Genius Through Chanting",
+        "meta": "2006"
+      },
+      {
+        "id": "thomas-ashley-farrand-2",
+        "title": "Healing Mantras: Using Sound Affirmations for Personal Power, Creativity, and Healing",
+        "meta": "1999"
+      },
+      {
+        "id": "thomas-ashley-farrand-3",
+        "title": "Mantra Meditation: Change Your Karma with the Power of Sacred Sound",
+        "meta": "2006"
+      },
+      {
+        "id": "thomas-ashley-farrand-4",
+        "title": "Mantra: Sacred Words of Power",
+        "meta": "2003"
+      },
+      {
+        "id": "thomas-ashley-farrand-5",
+        "title": "Shakti Mantras: Tapping into the Great Goddess Energy Within",
+        "meta": "2003"
+      }
+    ]
+  },
+  {
+    "slug": "thomas-waters",
+    "name": "Thomas Waters",
+    "subtitle": "British historian of witchcraft, magic, and occult visual culture.",
+    "categories": [
+      "Magic & Grimoires",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "thomas-waters-1",
+        "title": "Cursed Britain: A History of Witchcraft and Black Magic in Modern Times",
+        "meta": "2019"
+      },
+      {
+        "id": "thomas-waters-2",
+        "title": "Magick: Decoding the Visual Culture of Spells, Illusions and Psychic Powers",
+        "meta": "2026"
+      }
     ]
   },
   {
@@ -3608,6 +5086,140 @@ window.JACOBS_CHECKLIST_AUTHORS = [
         "id": "tony-bushby-5",
         "title": "The Twin Deception",
         "meta": "2006"
+      }
+    ],
+    "categories": [
+      "Biblical",
+      "Mythology, Symbolism & History"
+    ]
+  },
+  {
+    "slug": "vidya-dehejia",
+    "name": "Vidya Dehejia",
+    "subtitle": "Indian art historian, curator, and scholar of South Asian sacred art and Tantric temples.",
+    "categories": [
+      "Eastern Mysticism & Tantra",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "vidya-dehejia-1",
+        "title": "Antal and Her Path of Love: Poems of a Woman Saint from South India",
+        "meta": "1990"
+      },
+      {
+        "id": "vidya-dehejia-2",
+        "title": "Early Buddhist Rock Temples",
+        "meta": "1972"
+      },
+      {
+        "id": "vidya-dehejia-3",
+        "title": "Early Stone Temples of Orissa",
+        "meta": "1979"
+      },
+      {
+        "id": "vidya-dehejia-4",
+        "title": "Indian Art",
+        "meta": "1997"
+      },
+      {
+        "id": "vidya-dehejia-5",
+        "title": "Living and Dying: An Enquiry into the Enigma of Life After Death",
+        "meta": "1979"
+      },
+      {
+        "id": "vidya-dehejia-6",
+        "title": "Slaves of the Lord: The Path of the Tamil Saints",
+        "meta": "1988"
+      },
+      {
+        "id": "vidya-dehejia-7",
+        "title": "The Body Adorned: Dissolving Boundaries Between Sacred and Profane in India's Art",
+        "meta": "2009"
+      },
+      {
+        "id": "vidya-dehejia-8",
+        "title": "Yogini Cult and Temples: A Tantric Tradition",
+        "meta": "1986"
+      }
+    ]
+  },
+  {
+    "slug": "walter-j-friedlander",
+    "name": "Walter J. Friedlander",
+    "subtitle": "Neurologist and medical historian who authored the definitive history of the Caduceus of Hermes.",
+    "categories": [
+      "Hermeticism",
+      "Mythology, Symbolism & History"
+    ],
+    "books": [
+      {
+        "id": "walter-j-friedlander-1",
+        "title": "The Golden Wand of Medicine: A History of the Caduceus Symbol in Medicine",
+        "meta": "1992"
+      }
+    ]
+  },
+  {
+    "slug": "william-walker-atkinson",
+    "name": "William Walker Atkinson (Magus Incognito)",
+    "subtitle": "American New Thought pioneer, occult writer, and author of Rosicrucian and Hermetic classics (1862–1932).",
+    "categories": [
+      "Alchemy & Rosicrucianism",
+      "Esotericism & Theosophy",
+      "Consciousness & Mind",
+      "Hermeticism"
+    ],
+    "books": [
+      {
+        "id": "william-walker-atkinson-1",
+        "title": "A Series of Lessons in Raja Yoga (as Yogi Ramacharaka)",
+        "meta": "1906"
+      },
+      {
+        "id": "william-walker-atkinson-2",
+        "title": "Fourteen Lessons in Yogi Philosophy and Oriental Occultism (as Yogi Ramacharaka)",
+        "meta": "1903"
+      },
+      {
+        "id": "william-walker-atkinson-3",
+        "title": "Mind Power: The Secret of Mental Magic",
+        "meta": "1908"
+      },
+      {
+        "id": "william-walker-atkinson-4",
+        "title": "Practical Psychomancy and Crystal Gazing",
+        "meta": "1908"
+      },
+      {
+        "id": "william-walker-atkinson-5",
+        "title": "The Arcane Teaching",
+        "meta": "1909"
+      },
+      {
+        "id": "william-walker-atkinson-6",
+        "title": "The Astral World: Its Scenes, Dwellers, and Phenomena (as Swami Panchadasi)",
+        "meta": "1915"
+      },
+      {
+        "id": "william-walker-atkinson-7",
+        "title": "The Hindu-Yogi Science of Breath (as Yogi Ramacharaka)",
+        "meta": "1903"
+      },
+      {
+        "id": "william-walker-atkinson-8",
+        "title": "The Master Mind (as Theron Q. Dumont)",
+        "meta": "1913"
+      },
+      {
+        "id": "william-walker-atkinson-9",
+        "title": "The Secret Doctrine of the Rosicrucians (as Magus Incognito)",
+        "meta": "1918"
+      },
+      {
+        "id": "william-walker-atkinson-10",
+        "title": "Thought Vibration or the Law of Attraction in the Thought World",
+        "meta": "1906"
       }
     ]
   }
