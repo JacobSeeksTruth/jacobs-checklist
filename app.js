@@ -167,6 +167,10 @@
             if (stars.has(book.id)) stars.delete(book.id);
             else stars.add(book.id);
             saveStars(stars);
+            // Newly starred -> end of priority order; unstarred -> removed from it
+            var order = loadStarOrder().filter(function (id) { return id !== book.id; });
+            if (stars.has(book.id)) order.push(book.id);
+            saveStarOrder(order);
             onChange();
         });
         return btn;
@@ -595,6 +599,171 @@
         return btn;
     }
 
+
+    // ===== Starred priority order (drag to reorder) =====
+    var STAR_ORDER_KEY = "jacobsChecklistStarredOrder";
+
+    function loadStarOrder() {
+        try {
+            var raw = localStorage.getItem(STAR_ORDER_KEY);
+            var arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === "string"; }) : [];
+        } catch (e) { return []; }
+    }
+
+    function saveStarOrder(order) {
+        try { localStorage.setItem(STAR_ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+    }
+
+    // entries: starred entries in A–Z order. Returns them in saved priority order;
+    // starred books not yet in the saved order are appended in A–Z order.
+    function applyStarOrder(entries) {
+        var order = loadStarOrder();
+        var pos = {};
+        order.forEach(function (id, i) { if (!(id in pos)) pos[id] = i; });
+        var known = [], fresh = [];
+        entries.forEach(function (en) { (en.book.id in pos ? known : fresh).push(en); });
+        known.sort(function (a, b) { return pos[a.book.id] - pos[b.book.id]; });
+        var result = known.concat(fresh);
+        // Keep the saved order in sync: drop unstarred ids globally, append newly starred ones
+        if (entries.__isGlobal) {
+            var starredIds = {};
+            entries.forEach(function (en) { starredIds[en.book.id] = 1; });
+            var next = order.filter(function (id, i) { return starredIds[id] && order.indexOf(id) === i; });
+            fresh.forEach(function (en) { next.push(en.book.id); });
+            if (JSON.stringify(next) !== JSON.stringify(order)) saveStarOrder(next);
+        }
+        return result;
+    }
+
+    function makeDragHandle(book) {
+        var h = document.createElement("button");
+        h.type = "button";
+        h.className = "drag-handle";
+        h.setAttribute("aria-label", "Drag to reorder " + book.title + ". Use arrow up or down to move.");
+        h.title = "Drag to reorder";
+        h.innerHTML = '<span class="drag-rank" aria-hidden="true"></span><span class="drag-grip" aria-hidden="true">&#8942;&#8942;</span>';
+        return h;
+    }
+
+    function updateRanks(listEl) {
+        var rows = listEl.querySelectorAll(".book-row[data-book-id]");
+        rows.forEach(function (r, i) {
+            var rank = r.querySelector(".drag-rank");
+            if (rank) rank.textContent = "#" + (i + 1);
+        });
+    }
+
+    function makeStarHint() {
+        var p = document.createElement("p");
+        p.className = "star-drag-hint";
+        p.innerHTML = 'Drag <span aria-hidden="true">&#8942;&#8942;</span> to prioritize your reading order';
+        return p;
+    }
+
+    // Persist the visible order. On an author page only that author's starred
+    // books are visible, so their slots in the global order are refilled with
+    // the new local sequence while other authors' books keep their places.
+    function persistVisibleOrder(listEl, isGlobal) {
+        var visible = Array.from(listEl.querySelectorAll(".book-row[data-book-id]")).map(function (r) { return r.getAttribute("data-book-id"); });
+        if (isGlobal) { saveStarOrder(visible); return; }
+        var order = loadStarOrder();
+        visible.forEach(function (id) { if (order.indexOf(id) === -1) order.push(id); });
+        var vis = {};
+        visible.forEach(function (id) { vis[id] = 1; });
+        var k = 0;
+        var next = order.map(function (id) { return vis[id] ? visible[k++] : id; });
+        saveStarOrder(next);
+    }
+
+    // Pointer-events drag (works with touch, pen and mouse)
+    function enableStarReorder(listEl, opts) {
+        if (!listEl || listEl.__reorderBound) return;
+        listEl.__reorderBound = true;
+        var drag = null;
+
+        function rows() { return Array.from(listEl.querySelectorAll(".book-row[data-book-id]")); }
+
+        function autoScroll() {
+            if (!drag) return;
+            var edge = 70, dy = 0;
+            if (drag.y < edge) dy = -Math.ceil((edge - drag.y) / 4);
+            else if (drag.y > window.innerHeight - edge) dy = Math.ceil((drag.y - (window.innerHeight - edge)) / 4);
+            if (dy) { window.scrollBy(0, dy); reorderAt(drag.y); }
+            drag.raf = requestAnimationFrame(autoScroll);
+        }
+
+        function reorderAt(y) {
+            var li = drag.li;
+            var others = rows().filter(function (r) { return r !== li; });
+            var target = null, before = true;
+            for (var i = 0; i < others.length; i++) {
+                var rect = others[i].getBoundingClientRect();
+                if (y < rect.top + rect.height / 2) { target = others[i]; before = true; break; }
+            }
+            if (!target && others.length) { target = others[others.length - 1]; before = false; }
+            if (!target) return;
+            if (before) {
+                if (li.nextSibling !== target) listEl.insertBefore(li, target);
+            } else {
+                if (target.nextSibling !== li) listEl.insertBefore(li, target.nextSibling);
+            }
+            updateRanks(listEl);
+        }
+
+        function endDrag(e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            cancelAnimationFrame(d.raf);
+            d.li.classList.remove("dragging");
+            document.body.classList.remove("is-reordering");
+            try { d.handle.releasePointerCapture(d.pointerId); } catch (err) {}
+            persistVisibleOrder(listEl, opts.isGlobal);
+            updateRanks(listEl);
+            if (opts.onDrop) opts.onDrop();
+        }
+
+        listEl.addEventListener("pointerdown", function (e) {
+            var handle = e.target.closest ? e.target.closest(".drag-handle") : null;
+            if (!handle || !listEl.contains(handle)) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            var li = handle.closest(".book-row");
+            if (!li) return;
+            if (e.cancelable) e.preventDefault();
+            drag = { li: li, handle: handle, pointerId: e.pointerId, y: e.clientY, raf: 0 };
+            li.classList.add("dragging");
+            document.body.classList.add("is-reordering");
+            try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+            drag.raf = requestAnimationFrame(autoScroll);
+        });
+        document.addEventListener("pointermove", function (e) {
+            if (!drag || e.pointerId !== drag.pointerId) return;
+            if (e.cancelable) e.preventDefault();
+            drag.y = e.clientY;
+            reorderAt(e.clientY);
+        });
+        document.addEventListener("pointerup", endDrag);
+        document.addEventListener("pointercancel", endDrag);
+
+        // Keyboard: focus a handle and press Arrow Up / Down
+        listEl.addEventListener("keydown", function (e) {
+            var handle = e.target.closest ? e.target.closest(".drag-handle") : null;
+            if (!handle || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+            var li = handle.closest(".book-row");
+            var all = rows();
+            var idx = all.indexOf(li);
+            var swap = e.key === "ArrowUp" ? all[idx - 1] : all[idx + 1];
+            if (!swap) return;
+            e.preventDefault();
+            if (e.key === "ArrowUp") listEl.insertBefore(li, swap);
+            else listEl.insertBefore(li, swap.nextSibling);
+            persistVisibleOrder(listEl, opts.isGlobal);
+            updateRanks(listEl);
+            handle.focus();
+        });
+    }
+
     // ===== Dark Mode =====
     function applyDarkMode(isDark) {
         document.documentElement.classList.toggle("dark-mode", isDark);
@@ -775,8 +944,12 @@
         function renderStarredPanel() {
             if (!starredList) return;
             var entries = allStarredEntries();
+            entries.__isGlobal = true;
+            entries = applyStarOrder(entries);
             if (homeStarredCount) homeStarredCount.textContent = String(entries.length);
             starredList.innerHTML = "";
+            var oldHint = starredPanel ? starredPanel.querySelector(".star-drag-hint") : null;
+            if (oldHint) oldHint.remove();
             if (entries.length === 0) {
                 var empty = document.createElement("li");
                 empty.className = "empty-state";
@@ -784,9 +957,15 @@
                 starredList.appendChild(empty);
                 return;
             }
+            if (entries.length > 1 && starredPanel) starredPanel.insertBefore(makeStarHint(), starredList);
             entries.forEach(function (en) {
-                starredList.appendChild(buildEntryRow(en, { showCompleteBadge: true, onStarChange: function () { renderStarredPanel(); updateHomeCounts(); } }));
+                var row = buildEntryRow(en, { showCompleteBadge: true, onStarChange: function () { renderStarredPanel(); updateHomeCounts(); } });
+                row.classList.add("reorderable");
+                row.appendChild(makeDragHandle(en.book));
+                starredList.appendChild(row);
             });
+            updateRanks(starredList);
+            enableStarReorder(starredList, { isGlobal: true });
         }
 
         function renderCompletePanel() {
@@ -1237,6 +1416,12 @@
                 else checklistBooks.push(b);
                 if (stars.has(b.id)) starredBooks.push(b);
             });
+            starredBooks = applyStarOrder(starredBooks.map(function (b) { return { book: b }; })).map(function (en) { return en.book; });
+            var oldAuthorHint = bookListEl && bookListEl.parentElement ? bookListEl.parentElement.querySelector(".star-drag-hint") : null;
+            if (oldAuthorHint) oldAuthorHint.remove();
+            if (activeTab === "starred" && starredBooks.length > 1 && bookListEl) {
+                bookListEl.parentElement.insertBefore(makeStarHint(), bookListEl);
+            }
 
             var kwUsage = authorKeywordUsage(allBooks);
             if (countKeywords) countKeywords.textContent = String(kwUsage.length);
@@ -1376,6 +1561,10 @@
                 li.appendChild(toggleBtn);
                 li.appendChild(mainDiv);
                 li.appendChild(starBtn);
+                if (activeTab === "starred") {
+                    li.classList.add("reorderable");
+                    li.appendChild(makeDragHandle(book));
+                }
 
                 if (isChecked || isCustom) {
                     var actions = document.createElement("div");
@@ -1412,6 +1601,10 @@
 
                 bookListEl.appendChild(li);
             });
+            if (activeTab === "starred") {
+                updateRanks(bookListEl);
+                enableStarReorder(bookListEl, { isGlobal: false });
+            }
         }
 
         function bindTab(btn, name) {
