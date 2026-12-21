@@ -1358,3 +1358,28 @@ body.is-reordering .book-row { transition: none; }
     .book-row.reorderable:not(.starred-row) { grid-template-columns: 40px minmax(0, 1fr) 40px 36px; column-gap: 6px; }
     .drag-handle { width: 36px; }
 }
+
+/* ===== Copy title button ===== */
+.copy-title-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    min-height: 28px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    color: var(--muted-text);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.copy-title-btn:hover { border-color: var(--accent); color: var(--accent-color); }
+.copy-title-btn.copied {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+.copy-title-btn.copy-failed { border-color: #E59A9A; color: #B91C1C; }
